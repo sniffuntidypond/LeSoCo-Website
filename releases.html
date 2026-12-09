@@ -89,7 +89,7 @@
         <span class="apple-eyebrow-white">VERSION HISTORY &bull; FULL CHANGELOG</span>
         <h1 class="apple-feature-headline">Every release. Every milestone.</h1>
         <p class="apple-feature-desc">
-          Follow the complete development journey of LeSoCo—from our earliest builds and annotation tools through motion editing, RAW IMU telemetry, and Version 1.3.7. Starting with Version 4, we&rsquo;ve updated our version numbering to make each release a lot easier to understand.
+          Follow the complete development journey of LeSoCo—from our earliest builds and annotation tools through motion editing, RAW IMU telemetry, and Version 1.3.8. Starting with Version 4, we&rsquo;ve updated our version numbering to make each release a lot easier to understand.
         </p>
       </div>
     </section>
@@ -98,7 +98,7 @@
     <section class="apple-container">
       <div class="releases-timeline">
 
-        <!-- ================= Version 1.3.7 ================= -->
+        <!-- ================= Version 1.3.8 ================= -->
         <article class="release-entry">
           <div class="release-marker">
             <div class="release-dot"></div>
@@ -106,8 +106,128 @@
           <div class="release-card latest">
             <div class="release-header">
               <div class="release-meta">
-                <h2 class="release-version">Version 1.3.7</h2>
+                <h2 class="release-version">Version 1.3.8</h2>
                 <span class="release-tag">Latest Milestone</span>
+              </div>
+              <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer" class="release-download-link">
+                GitHub Release &rarr;
+              </a>
+            </div>
+
+            <div class="release-section-title features">New Features &amp; Capabilities (Bug Fix Release)</div>
+            <ul class="release-list">
+              <li>
+                <strong>Version &amp; Deployment:</strong>
+                <ul class="release-nested-list">
+                  <li>Updated version number to <code>1.3.8</code>.</li>
+                  <li><code>LeSoCo v1.3.8.exe</code> build.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Coach UI:</strong>
+                <ul class="release-nested-list">
+                  <li>
+                    Added a pop-up in the Coach UI detailing the current motion stage after clicking &ldquo;Auto Detect&rdquo; in the Motion Editor:
+                    <ul class="release-nested-list">
+                      <li>If the user never pressed the &ldquo;Auto Detect&rdquo; button, the pop-up will not appear.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    Pre-existing UI layout is preserved when returning from Split View or Motion Editor:
+                    <ul class="release-nested-list">
+                      <li>Once a user sets their preferred UI layout, closing the <code>.exe</code> file will not reset their preference.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Motion Editor:</strong>
+                <ul class="release-nested-list">
+                  <li>
+                    Trimming a recorded motion in the Motion Editor and clicking &ldquo;save trimmed .lsc&rdquo; trims the motion to where the user stopped:
+                    <ul class="release-nested-list">
+                      <li>Applies to every screen.</li>
+                      <li>The trimmed motion is not saved to disk until the user clicks &ldquo;save trimmed .lsc to computer&rdquo; in the Motion Editor or saves under the Coach UI.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="release-section-title fixes">Bug Fixes</div>
+            <ul class="release-list fixes">
+              <li>
+                <strong>JVC Panel:</strong> Fixed a bug where shrinking the JVC panel closed it instead.
+              </li>
+              <li>
+                <strong>Coach UI &amp; Annotations:</strong>
+                <ul class="release-nested-list">
+                  <li>Fixed a bug where users were unable to place annotations on the foot of the character model.</li>
+                  <li>Fixed a bug where users were limited to only three annotations on the character model.</li>
+                  <li>Fixed a bug where annotation numbering appeared out of place when importing old motion data.</li>
+                  <li>
+                    <strong>Annotation Positioning &amp; Visibility:</strong>
+                    <ul class="release-nested-list">
+                      <li>Annotation numbering no longer shifts when turning the camera.</li>
+                      <li>Fixed a bug where annotation numbering disappeared when zooming in too close.</li>
+                    </ul>
+                    <div class="release-media-preview">
+                      <img src="images/v1-3-8-annotation-camera-turn.jpg" alt="Annotation Numbering Stability During Camera Rotation" />
+                      <div class="release-media-caption">Annotation numbering stays anchored during camera rotation.</div>
+                    </div>
+                    <div class="release-media-preview">
+                      <img src="images/v1-3-8-annotation-close-up.jpg" alt="Close-up Annotation Numbering Visibility Fix" />
+                      <div class="release-media-caption">Close-up view showing annotation marker remaining visible when zoomed in.</div>
+                    </div>
+                  </li>
+                  <li>
+                    Fixed a bug where returning from split screen with no motion imported displayed a motion with annotations:
+                    <ul class="release-nested-list">
+                      <li>Also fixed a bug where annotation numbering floated detached instead of staying attached to the body part.</li>
+                    </ul>
+                    <div class="release-media-preview">
+                      <img src="images/v1-3-8-annotation-floating.jpg" alt="Floating Detached Annotation Bug Preview" />
+                      <div class="release-media-caption">Fixed issue where annotation markers floated detached from the character body.</div>
+                    </div>
+                  </li>
+                  <li>Fixed a bug where two separate instances of the character model appeared after recording a motion.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Motion Editor:</strong>
+                <ul class="release-nested-list">
+                  <li>
+                    Fixed a bug where trimming a motion clip and clicking &ldquo;Auto Detect&rdquo; detected the trimmed-out section:
+                    <ul class="release-nested-list">
+                      <li>Auto detection now operates only on the non-trimmed section.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Coach &amp; Trainee Split View Function (Release 9):</strong>
+                <ul class="release-nested-list">
+                  <li>Fixed a bug where clicking the reset button did not clear existing auto-detection motion.</li>
+                </ul>
+                <div class="release-media-preview">
+                  <img src="images/v1-3-8-reset-auto-detect.png" alt="Split View Reset Clearing Auto Detection Timeline" />
+                  <div class="release-media-caption">Reset button now properly clears existing auto-detection stages on the timeline.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ================= Version 1.3.7 ================= -->
+        <article class="release-entry">
+          <div class="release-marker">
+            <div class="release-dot"></div>
+          </div>
+          <div class="release-card">
+            <div class="release-header">
+              <div class="release-meta">
+                <h2 class="release-version">Version 1.3.7</h2>
+                <span class="release-tag feature">Feature Release</span>
               </div>
               <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer" class="release-download-link">
                 GitHub Release &rarr;
