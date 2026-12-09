@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How .LSC Works — LeSoCo Motion Clip Format</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23000000%22/><text x=%2250%22 y=%2266%22 font-family=%22-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif%22 font-weight=%22700%22 font-size=%2252%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>L</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .lsc-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+    .lsc-flow-node {
+      padding: 0.45rem 0.75rem;
+      background: rgba(41, 151, 255, 0.1);
+      border: 1px solid rgba(41, 151, 255, 0.25);
+      border-radius: 8px;
+      color: var(--apple-text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .lsc-flow-node.file {
+      background: rgba(48, 209, 88, 0.12);
+      border-color: rgba(48, 209, 88, 0.3);
+      color: #6ee794;
+    }
+    .lsc-flow-arrow {
+      color: var(--apple-text-secondary);
+      font-size: 0.85rem;
+      user-select: none;
+    }
+    .lsc-table-wrap {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .lsc-table th,
+    .lsc-table td {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: top;
+    }
+    .lsc-table th {
+      color: var(--apple-text-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .lsc-table tr:last-child td {
+      border-bottom: none;
+    }
+    .lsc-code-block {
+      margin: 1rem 0 1.25rem;
+      padding: 1rem 1.25rem;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #d6e4ff;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Apple Sticky Sub-Navigation with Mega Dropdown -->
+  <header class="apple-nav">
+    <div class="apple-nav-inner">
+      <a href="index.html" class="apple-nav-brand">
+        <span class="title">LeSoCo</span>
+        <span class="subtitle">.LSC Format</span>
+      </a>
+      <nav class="apple-nav-menu">
+        <a href="index.html">Overview</a>
+        <div class="apple-nav-dropdown-item">
+          <button class="apple-nav-link-btn" id="featuresNavBtn" aria-expanded="false" aria-haspopup="true">
+            Features
+            <svg class="apple-nav-chevron" width="8" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg>
+          </button>
+        </div>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="releases.html">Releases</a>
+        <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer" class="apple-pill-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </nav>
+    </div>
+
+    <!-- Apple Mega-Menu Dropdown -->
+    <div class="apple-dropdown-menu" id="appleFeaturesDropdown" role="region" aria-label="Features Menu">
+      <div class="apple-dropdown-inner">
+        <!-- Column 1: Core Features -->
+        <div class="apple-dropdown-col apple-dropdown-col-main">
+          <span class="apple-dropdown-eyebrow">Explore Features</span>
+          <ul class="apple-dropdown-list-large">
+            <li><a href="studio.html">Studio</a></li>
+            <li><a href="recording.html">Recording</a></li>
+            <li><a href="analytics.html">Analytics</a></li>
+            <li><a href="annotations.html">Annotations</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="studio.html">4K Viewport &amp; .LSC Spec</a></li>
+            <li><a href="timeline.html">Sony Mocopi 12-IMU &amp; Raw Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Upcoming & Roadmap -->
+        <div class="apple-dropdown-col">
+          <span class="apple-dropdown-eyebrow">Upcoming &amp; Roadmap</span>
+          <ul class="apple-dropdown-list-secondary">
+            <li><a href="upcoming.html">Upcoming v4 Preview</a></li>
+            <li><a href="upcoming.html#more-v4">PDF Export, 60/120 FPS &amp; Motion AI</a></li>
+            <li><a href="roadmap.html">v4.0–4.4 Roadmap</a></li>
+            <li><a href="https://monogr.ph/s/4Dr8yxLzxa" target="_blank" rel="noopener noreferrer">Live Monograph Roadmap ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Releases & Info -->
+        <div class="apple-dropdown-col">
+          <span class="apple-dropdown-eyebrow">Releases &amp; Info</span>
+          <ul class="apple-dropdown-list-secondary">
+            <li><a href="releases.html">Release Notes (v1.0–v1.3.10)</a></li>
+            <li><a href="lsc.html" class="active">How .LSC Works</a></li>
+            <li><a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer">Download on GitHub ↗</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="apple-dropdown-backdrop" id="appleDropdownBackdrop"></div>
+
+  <main>
+    <section class="apple-feature-hero">
+      <div class="apple-hero-watermark">.LSC</div>
+      <div class="apple-container">
+        <span class="apple-eyebrow-white">FORMAT WALKTHROUGH &bull; .LSC v1.3</span>
+        <h1 class="apple-feature-headline">Inside the .lsc container.</h1>
+        <p class="apple-feature-desc">
+          The <code>.lsc</code> container is LeSoCo&rsquo;s native JSON-based motion capture format (<code>format: "LSC"</code>, <code>formatVersion: "1.3"</code>). Unlike standard animation exports like FBX or BVH that only store skeletal transforms, <code>.lsc</code> packages raw and filtered IMU motion tracks, trial and session metadata, key poses, and 3D spatial annotations into a single local-first file.
+        </p>
+        <div class="apple-hero-cta-group" style="margin-top: 2rem;">
+          <a href="https://github.com/sniffuntidypond/LeSoCo/blob/main/docs/lsc-walkthrough.md" target="_blank" rel="noopener noreferrer" class="apple-btn-cta">
+            Read Full Technical Walkthrough on GitHub ↗
+          </a>
+          <a href="studio.html" class="apple-btn-cta-secondary">
+            Explore Studio &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="apple-container" style="max-width: 920px; padding-bottom: 4rem;">
+      <div class="privacy-card">
+        <!-- Section 1 -->
+        <div class="privacy-section">
+          <h2>1. High-Level Lifecycle</h2>
+          <p>
+            Every motion capture session moves through a deterministic five-stage pipeline from live Sony Mocopi UDP telemetry to frame-accurate replay:
+          </p>
+          <div class="lsc-flow" aria-label="LSC lifecycle pipeline">
+            <span class="lsc-flow-node">Sony Mocopi UDP Stream</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">KinematicRingBuffer</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">LeSoCoClip.CreateFromBuffer</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">MotionSerializer.SaveClipToFile</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node file">.lsc JSON File on Disk</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">MotionSerializer.LoadClipFromFile</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">LeSoCoClip.ToRuntimeFrames</span>
+            <span class="lsc-flow-arrow">&rarr;</span>
+            <span class="lsc-flow-node">ReplayManager &amp; Jog-Shuttle</span>
+          </div>
+          <ul>
+            <li><strong>1. Live Capture:</strong> Incoming Sony Mocopi sensor data is buffered in <code>KinematicRingBuffer</code> (<code>KinematicRingBuffer.FrameData</code>).</li>
+            <li><strong>2. Packaging:</strong> <code>LeSoCoClip.CreateFromBuffer(...)</code> packages the buffer into a <code>LeSoCoClip</code> object with <code>rawMotion</code>, <code>polishedMotion</code>, <code>keyPoses</code>, <code>annotations</code>, and <code>metadata</code>.</li>
+            <li><strong>3. Serialization:</strong> <code>MotionSerializer.SaveClipToFile(...)</code> calls <code>clip.EnsureV13Format()</code>, serializes the clip via <code>UnityEngine.JsonUtility.ToJson(clip, prettyPrint)</code>, and writes it to disk with the <code>.lsc</code> extension.</li>
+            <li><strong>4. Deserialization &amp; Upgrade:</strong> <code>MotionSerializer.LoadClipFromFile(...)</code> reads the JSON, reconstructs <code>LeSoCoClip</code>, and runs <code>EnsureV13Format()</code> to automatically upgrade legacy v1.2 clips.</li>
+            <li><strong>5. Playback:</strong> <code>clip.ToRuntimeFrames(useRaw)</code> unpacks either <code>rawMotion</code> or <code>polishedMotion</code> (falling back to legacy <code>frames</code> if needed) into <code>KinematicRingBuffer.FrameData</code> for playback and scrubbing.</li>
+          </ul>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="privacy-section">
+          <h2>2. Default Storage Location</h2>
+          <p>
+            <code>MotionSerializer.GetDefaultDirectory()</code> resolves the local recording directory in the following order:
+          </p>
+          <ul>
+            <li><strong>Primary Directory:</strong> <code>&lt;User Documents&gt;/LeSoCo_Recordings</code></li>
+            <li><strong>Fallback Directory:</strong> <code>&lt;Application.persistentDataPath&gt;/LeSoCo_Recordings</code></li>
+          </ul>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="privacy-section">
+          <h2>3. <code>.lsc</code> v1.3 Container Structure</h2>
+          <p>
+            Every <code>.lsc</code> file serializes a <code>LeSoCoClip</code> root object containing the following top-level fields:
+          </p>
+          <div class="lsc-table-wrap">
+            <table class="lsc-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>format</code></td>
+                  <td><code>string</code></td>
+                  <td>Container identifier (<code>"LSC"</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>formatVersion</code></td>
+                  <td><code>string</code></td>
+                  <td>Schema version (<code>"1.3"</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>metadata</code></td>
+                  <td><code>ClipMetadata</code></td>
+                  <td>Clip, athlete/coach, sensor, and trial metadata.</td>
+                </tr>
+                <tr>
+                  <td><code>rawMotion</code></td>
+                  <td><code>LscMotionTrack</code></td>
+                  <td>Unfiltered/raw motion track preserved for QC and diagnostics.</td>
+                </tr>
+                <tr>
+                  <td><code>polishedMotion</code></td>
+                  <td><code>LscMotionTrack</code></td>
+                  <td>Filtered/smoothed motion track used for standard playback.</td>
+                </tr>
+                <tr>
+                  <td><code>keyPoses</code></td>
+                  <td><code>List&lt;KeyPoseData&gt;</code></td>
+                  <td>Up to 5 key pose snapshots (<code>MAX_KEY_POSES_PER_CLIP = 5</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>annotations</code></td>
+                  <td><code>List&lt;SpatialAnnotation&gt;</code></td>
+                  <td>3D spatial markers and diagnostic notes pinned to the clip.</td>
+                </tr>
+                <tr>
+                  <td><code>frames</code></td>
+                  <td><code>List&lt;SerializableMotionFrame&gt;</code></td>
+                  <td>Legacy v1.2 frame list kept for backward compatibility.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="privacy-section">
+          <h2>4. Metadata &amp; Trial Naming (<code>ClipMetadata</code> &amp; <code>TrialSaveMetadata</code>)</h2>
+          <p>
+            <code>ClipMetadata</code> stores session-level properties alongside embedded <code>trialMetadata</code> (<code>TrialSaveMetadata</code>):
+          </p>
+          <ul>
+            <li><strong>Session Identity:</strong> <code>title</code>, <code>athleteName</code>, <code>coachName</code>, <code>isCoachStandard</code>, and <code>referenceCoachClip</code>.</li>
+            <li><strong>Timing &amp; Build:</strong> <code>dateRecorded</code>, <code>dateModified</code>, <code>appVersion</code> (e.g. <code>LeSoCo_v4.0.0</code>), <code>fps</code> (default <code>60</code>), <code>durationSeconds</code>, and <code>frameCount</code>.</li>
+            <li><strong>Rig &amp; Sensors:</strong> <code>sensorMode</code> (<code>"mocopi_Professional_12"</code>), <code>sensorCount</code> (<code>12</code>), <code>skeleton</code> (<code>"UnityHumanoid"</code>), <code>avatarName</code>, and track flags (<code>hasRawMotion</code>, <code>hasPolishedMotion</code>, <code>hasKeyPoses</code>, <code>hasAnnotations</code>).</li>
+          </ul>
+          <p>
+            <code>TrialSaveMetadata</code> supports structured naming via <code>BuildFormattedTrialName()</code>:
+          </p>
+          <div class="lsc-code-block">PK_{participant}_{session}_{block}_{foot}_{target}_{trial}_v{schema}
+Example: PK_EXP01_S01_NAT_R_UR_T03_v1.0</div>
+          <p>
+            It also records capture context, outcome, event timestamps, sensor/firmware IDs, QC flags (<code>qcSlippage</code>, <code>qcDrift</code>, <code>qcDisconnect</code>, <code>qcDroppedFrame</code>, <code>qcSync</code>), and traceability hashes (<code>rawBvhHash</code>, <code>videoFilenameHash</code>).
+          </p>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="privacy-section">
+          <h2>5. Dual-Track Motion &amp; Backward Compatibility</h2>
+          <ul>
+            <li><strong>Dual Tracks:</strong> When <code>CreateFromBuffer</code> runs, <code>polishedMotion</code> is serialized from the main buffer and <code>rawMotion</code> is serialized from <code>rawBuffer</code> (or mirrors the main buffer if <code>rawBuffer</code> is omitted).</li>
+            <li><strong>Selecting a Track:</strong> Calling <code>ToRuntimeFrames(useRaw: true)</code> loads <code>rawMotion</code> for raw telemetry inspection; <code>ToRuntimeFrames(useRaw: false)</code> loads <code>polishedMotion</code> for smooth replay.</li>
+            <li><strong>Legacy v1.2 Support:</strong> Older <code>.lsc</code> files that only contain <code>frames</code> (<code>List&lt;SerializableMotionFrame&gt;</code> with <code>timeStamp</code>, <code>hipPosition</code>, <code>rightFootPos</code>, <code>rightKneePos</code>, and <code>boneRotations</code>) remain readable and are automatically upgraded by <code>EnsureV13Format()</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Technical Summary Table -->
+      <div class="apple-specs-table">
+        <h2 class="apple-specs-title">.LSC Format Specifications</h2>
+        <div class="apple-specs-grid">
+          <div class="apple-spec-col">
+            <span class="apple-spec-key">Container Format</span>
+            <span class="apple-spec-val mono">JSON (.lsc)</span>
+          </div>
+          <div class="apple-spec-col">
+            <span class="apple-spec-key">Schema Version</span>
+            <span class="apple-spec-val mono">1.3 (v1.2 Compatible)</span>
+          </div>
+          <div class="apple-spec-col">
+            <span class="apple-spec-key">Key Pose Limit</span>
+            <span class="apple-spec-val mono">5 Snapshots / Clip</span>
+          </div>
+          <div class="apple-spec-col">
+            <span class="apple-spec-key">In-Depth Reference</span>
+            <span class="apple-spec-val">
+              <a href="https://github.com/sniffuntidypond/LeSoCo/blob/main/docs/lsc-walkthrough.md" target="_blank" rel="noopener noreferrer" style="color: var(--apple-blue-link); text-decoration: none;">GitHub Docs ↗</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="apple-pagination">
+        <a href="releases.html" class="apple-nav-btn">&larr; Releases &amp; Changelog</a>
+        <a href="studio.html" class="apple-nav-btn">Studio Workspace &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="apple-footer">
+    <div class="apple-container">
+      <div class="apple-footer-bottom">
+        <div>Copyright &copy; <span id="year"></span> LeSoCo Inc. All rights reserved.</div>
+        <div class="apple-footer-links">
+          <a href="index.html">Overview</a>
+          <a href="studio.html">Studio</a>
+          <a href="recording.html">Recording</a>
+          <a href="analytics.html">Analytics</a>
+          <a href="annotations.html">Annotations</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="upcoming.html">Upcoming</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="releases.html">Releases</a>
+          <a href="lsc.html">How .LSC Works</a>
+          <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer">Download</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="dropdown.js"></script>
+</body>
+</html>
