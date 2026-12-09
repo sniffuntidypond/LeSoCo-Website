@@ -1982,3 +1982,236 @@ footer.apple-footer {
     padding: 3.5rem 0 2rem;
   }
 }
+
+/* ==========================================================================
+   Documentation Hub & Sidebar Layout
+   ========================================================================== */
+.docs-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+  padding-bottom: 4rem;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 76px;
+  background: var(--apple-card-bg);
+  border: 1px solid var(--apple-border-subtle);
+  border-radius: 18px;
+  padding: 1.4rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.docs-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.docs-sidebar-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--apple-text-tertiary);
+  padding: 0 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.docs-sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.docs-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.65rem;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.docs-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--apple-text-primary);
+}
+
+.docs-sidebar-link.active {
+  background: rgba(41, 151, 255, 0.14);
+  color: var(--apple-blue-link);
+  font-weight: 600;
+}
+
+.docs-main {
+  min-width: 0;
+}
+
+.docs-main .privacy-card,
+.docs-card {
+  background: var(--apple-card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--apple-border-subtle);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.docs-main .privacy-section,
+.docs-section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 84px;
+}
+
+.docs-main .privacy-section:last-child,
+.docs-section:last-child {
+  margin-bottom: 0;
+}
+
+.docs-main .privacy-section h2,
+.docs-section h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--apple-text-primary);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.docs-section h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--apple-text-primary);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.docs-main .privacy-section p,
+.docs-section p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--apple-text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.docs-main .privacy-section ul,
+.docs-section ul,
+.docs-section ol {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.docs-main .privacy-section li,
+.docs-section li {
+  font-size: 0.95rem;
+  color: var(--apple-text-secondary);
+  position: relative;
+  padding-left: 1.35rem;
+  line-height: 1.55;
+}
+
+.docs-main .privacy-section li::before,
+.docs-section ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  color: var(--apple-blue-link);
+  font-size: 1.1rem;
+}
+
+.docs-section ol {
+  counter-reset: docs-step;
+}
+
+.docs-section ol li {
+  counter-increment: docs-step;
+  padding-left: 1.75rem;
+}
+
+.docs-section ol li::before {
+  content: counter(docs-step) ".";
+  position: absolute;
+  left: 0.2rem;
+  color: var(--apple-blue-link);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.docs-main .privacy-section li strong,
+.docs-section li strong {
+  color: var(--apple-text-primary);
+}
+
+.docs-main .privacy-section code,
+.docs-section code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  color: #d6e4ff;
+}
+
+.docs-main .privacy-section a,
+.docs-section a {
+  color: var(--apple-blue-link);
+  text-decoration: none;
+}
+
+.docs-main .privacy-section a:hover,
+.docs-section a:hover {
+  text-decoration: underline;
+}
+
+.docs-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: rgba(41, 151, 255, 0.08);
+  border: 1px solid rgba(41, 151, 255, 0.25);
+}
+
+.docs-callout-text h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--apple-text-primary);
+}
+
+.docs-callout-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--apple-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .docs-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .docs-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+  }
+  .docs-main .privacy-card,
+  .docs-card {
+    padding: 1.6rem 1.35rem;
+  }
+}
