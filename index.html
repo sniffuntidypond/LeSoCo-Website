@@ -27,38 +27,946 @@
       line-height: 1.6;
       color: var(--apple-text-secondary);
     }
-    .v4-dual-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .v4-section-header .v4-demo-disclaimer {
+      display: inline-block;
+      margin-top: 1.15rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--apple-border-subtle);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--apple-text-secondary);
+    }
+    .v4-save-media {
       background: var(--apple-card-bg);
       border-radius: 20px;
       border: 1px solid var(--apple-border-subtle);
-      padding: 12px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .v4-dual-media img {
+    .v4-save-dialog {
       width: 100%;
-      height: auto;
-      border-radius: 12px;
+      max-width: 430px;
+      background: #1c1d21;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      color: #f5f5f7;
+      font-size: 0.82rem;
+    }
+    .v4-save-header h4 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .v4-save-sub {
+      color: #a1a1aa;
+      font-size: 0.74rem;
+      margin-bottom: 0.25rem;
+    }
+    .v4-save-preview {
+      font-size: 0.75rem;
+      color: #a1a1aa;
+      margin-bottom: 0.85rem;
+      word-break: break-all;
+    }
+    .v4-save-preview code {
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      background: transparent;
+      padding: 0;
+      font-weight: 600;
+    }
+    .v4-save-mode-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #4b4d52;
+      border-radius: 999px;
+      padding: 2px;
+      margin-bottom: 0.85rem;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .v4-save-mode-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      background: #0a84ff;
+      border-radius: 999px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .v4-save-dialog[data-mode="penalty"] .v4-save-mode-thumb {
+      transform: translateX(100%);
+    }
+    .v4-save-mode-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.68);
+      font-family: var(--font-family);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.38rem 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .v4-save-mode-btn[aria-selected="true"] {
+      color: #ffffff;
+    }
+    .v4-save-eyebrow {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      margin-bottom: 0.65rem;
+    }
+    .v4-save-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .v4-save-row {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .v4-save-label {
+      text-align: right;
+      font-size: 0.74rem;
+      color: #d4d4d8;
+      font-weight: 500;
+    }
+    .v4-save-row-filename .v4-save-label {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .v4-save-input-group {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .v4-save-control {
+      width: 100%;
+      background: #6c6e73;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.34rem 0.55rem;
+      font-family: var(--font-family);
+      font-size: 0.75rem;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .v4-save-control:focus {
+      border-color: #38bdf8;
+      background: #76787e;
+    }
+    .v4-save-control option {
+      background: #27272a;
+      color: #ffffff;
+    }
+    .v4-save-auto-btn {
+      background: #525459;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 0.34rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease;
+    }
+    .v4-save-auto-btn:hover {
+      background: #63666c;
+    }
+    .v4-save-auto-btn.is-auto {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+    }
+    .v4-save-accordion {
+      margin-top: 0.35rem;
+      background: #3a3c40;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .v4-save-accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      padding: 0.38rem 0.6rem;
+      color: #38bdf8;
+      font-family: var(--font-family);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .v4-save-accordion-panel {
+      display: none;
+      padding: 0.5rem 0.6rem 0.6rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 0.4rem;
+      flex-direction: column;
+    }
+    .v4-save-accordion.open .v4-save-accordion-panel {
+      display: flex;
+    }
+    .v4-save-toast {
+      margin-top: 0.65rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      display: none;
+    }
+    .v4-save-toast.is-info {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .v4-save-toast.visible {
       display: block;
+    }
+    .v4-save-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.95rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .v4-save-footer-right {
+      display: flex;
+      gap: 0.45rem;
+    }
+    .v4-save-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.38rem 0.85rem;
+      font-family: var(--font-family);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .v4-save-btn:active {
+      transform: scale(0.97);
+    }
+    .v4-save-btn-secondary {
+      background: #616368;
+      color: #ffffff;
+    }
+    .v4-save-btn-secondary:hover {
+      filter: brightness(1.1);
+    }
+    .v4-save-btn-primary {
+      background: #0a84ff;
+      color: #ffffff;
+    }
+    .v4-save-btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Interactive Studio Workspace */
+    .v4-studio-app {
+      position: relative;
+      width: 100%;
+      min-height: 575px;
+      background: linear-gradient(180deg, #5d7ea8 0%, #9ab8dc 24%, #dfeaf6 33.5%, #7d7569 34%, #524d46 100%);
+      overflow: hidden;
+      font-family: var(--font-family);
+      color: #f5f5f7;
+      user-select: none;
+    }
+    .v4-studio-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    .v4-studio-canvas:active {
+      cursor: grabbing;
+    }
+    .v4-studio-canvas.pin-mode {
+      cursor: crosshair;
+    }
+    .v4-st-topbar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      background: linear-gradient(180deg, rgba(16, 18, 24, 0.72) 0%, rgba(16, 18, 24, 0) 100%);
+      flex-wrap: wrap;
+    }
+    .v4-st-pill-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(24, 26, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.7rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .v4-st-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+    .v4-st-dot.recording {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation: stPulse 0.9s infinite;
+    }
+    @keyframes stPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .v4-st-badge-role {
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.62rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .v4-st-badge-role.is-trainee {
+      background: #38bdf8;
+      color: #082f49;
+    }
+    .v4-st-nav-seg {
+      display: inline-flex;
+      background: rgba(34, 37, 44, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .v4-st-nav-btn {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-family: var(--font-family);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.28rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .v4-st-nav-btn.active {
+      background: #0a84ff;
+      color: #ffffff;
+    }
+    .v4-st-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .v4-st-chip-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(36, 39, 46, 0.9);
+      color: #e4e4e7;
+      font-family: var(--font-family);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: filter 0.15s ease, background 0.15s ease;
+    }
+    .v4-st-chip-btn:hover {
+      filter: brightness(1.15);
+    }
+    .v4-st-chip-btn.amber {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+    }
+    .v4-st-chip-btn.amber.active {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .v4-st-chip-btn.indigo.active {
+      background: #6366f1;
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+    .v4-st-chip-btn.active-dark {
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .v4-st-workspace {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.45rem 0.85rem 4.25rem;
+      pointer-events: none;
+      gap: 0.75rem;
+    }
+    .v4-st-panel {
+      width: 222px;
+      background: rgba(24, 26, 32, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.72rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      pointer-events: auto;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .v4-studio-app.focus-mode .v4-st-panel {
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .v4-st-panel.collapsed .v4-st-panel-body {
+      display: none;
+    }
+    .v4-st-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+    .v4-st-panel.collapsed .v4-st-panel-head {
+      margin-bottom: 0;
+    }
+    .v4-st-panel-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .v4-st-collapse-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d4d4d8;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v4-st-role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 2px;
+      margin-bottom: 0.65rem;
+    }
+    .v4-st-role-btn {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.28rem 0.4rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .v4-st-role-btn.active-coach {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .v4-st-role-btn.active-trainee {
+      background: #38bdf8;
+      color: #082f49;
+    }
+    .v4-st-sec-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+    .v4-st-controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.32rem;
+      margin-bottom: 0.35rem;
+    }
+    .v4-st-ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #2c2f36;
+      color: #e4e4e7;
+      border-radius: 999px;
+      padding: 0.32rem 0.25rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .v4-st-ctrl-btn:hover {
+      filter: brightness(1.15);
+    }
+    .v4-st-ctrl-btn:active {
+      transform: scale(0.96);
+    }
+    .v4-st-ctrl-btn.rec {
+      background: #ef4444;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+    .v4-st-ctrl-btn.rec.active {
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+    }
+    .v4-st-new-btn {
+      width: 100%;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(153, 27, 27, 0.45);
+      color: #fca5a5;
+      border-radius: 999px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0.6rem;
+    }
+    .v4-st-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 0.5rem 0;
+    }
+    .v4-st-mini-input {
+      width: 100%;
+      background: #353840;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f4f4f5;
+      border-radius: 999px;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.68rem;
+      font-family: var(--font-family);
+      outline: none;
+      margin-bottom: 0.32rem;
+    }
+    .v4-st-mini-input:focus {
+      border-color: #38bdf8;
+    }
+    .v4-st-two-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.32rem;
+      margin-bottom: 0.5rem;
+    }
+    .v4-st-save-clip {
+      background: #0a84ff;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.3rem;
+      font-size: 0.67rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v4-st-open-clip {
+      background: #353840;
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.3rem;
+      font-size: 0.67rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v4-st-status-line {
+      font-size: 0.62rem;
+      color: #4ade80;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      line-height: 1.3;
+    }
+    .v4-st-pin-btn {
+      width: 100%;
+      background: #6366f1;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0.35rem;
+      transition: filter 0.15s ease, box-shadow 0.2s ease;
+    }
+    .v4-st-pin-btn.active {
+      background: #818cf8;
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.75);
+    }
+    .v4-st-hint {
+      font-size: 0.62rem;
+      color: #a1a1aa;
+      line-height: 1.35;
+      margin-bottom: 0.55rem;
+    }
+    .v4-st-textarea {
+      width: 100%;
+      min-height: 54px;
+      resize: none;
+      background: #353840;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f4f4f5;
+      border-radius: 8px;
+      padding: 0.4rem 0.5rem;
+      font-family: var(--font-family);
+      font-size: 0.68rem;
+      outline: none;
+      margin-bottom: 0.45rem;
+    }
+    .v4-st-textarea:focus {
+      border-color: #4ade80;
+    }
+    .v4-st-save-note {
+      width: 100%;
+      background: #2e6f40;
+      color: #ffffff;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 999px;
+      padding: 0.38rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v4-st-save-note:hover {
+      filter: brightness(1.12);
+    }
+
+    /* Metrics Overlay inside Studio */
+    .v4-st-metrics-card {
+      position: absolute;
+      top: 3.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: min(360px, calc(100% - 2rem));
+      background: rgba(20, 22, 28, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+    .v4-st-metrics-card.visible {
+      display: block;
+    }
+    .v4-st-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .v4-st-metric-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 0.45rem 0.5rem;
+      text-align: center;
+    }
+    .v4-st-metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .v4-st-metric-lbl {
+      font-size: 0.6rem;
+      color: #a1a1aa;
+      margin-top: 2px;
+    }
+
+    /* Bottom Transport Bar */
+    .v4-st-transport {
+      position: absolute;
+      left: 50%;
+      bottom: 0.65rem;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: min(500px, calc(100% - 1.5rem));
+      background: rgba(24, 26, 32, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.48rem 0.7rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .v4-st-scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.42rem;
+    }
+    .v4-st-frame-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: #38bdf8;
+      font-weight: 700;
+      min-width: 62px;
+    }
+    .v4-st-range {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      height: 4px;
+    }
+    .v4-st-keypose-btn {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v4-st-transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .v4-st-tgroup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .v4-st-tbtn {
+      background: #353840;
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.22rem 0.52rem;
+      font-size: 0.64rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v4-st-tbtn:hover {
+      filter: brightness(1.15);
+    }
+    .v4-st-anno-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #2c2f36;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      font-size: 0.64rem;
+      color: #d4d4d8;
+    }
+    .v4-st-anno-arrow {
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      cursor: pointer;
+      font-size: 0.68rem;
+      padding: 0 2px;
+    }
+    .v4-st-imu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.63rem;
+      color: #d4d4d8;
+      cursor: pointer;
+    }
+    .v4-st-imu-switch {
+      width: 26px;
+      height: 14px;
+      border-radius: 999px;
+      background: #52525b;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .v4-st-imu-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .v4-st-imu-toggle.on .v4-st-imu-switch {
+      background: #38bdf8;
+    }
+    .v4-st-imu-toggle.on .v4-st-imu-switch::after {
+      transform: translateX(12px);
+    }
+
+    @media (max-width: 780px) {
+      .v4-st-workspace {
+        flex-direction: column;
+        align-items: stretch;
+        padding-bottom: 5.5rem;
+      }
+      .v4-st-panel {
+        width: 100%;
+      }
     }
     .v4-fps-media {
       background: var(--apple-card-bg);
       border-radius: 20px;
       border: 1px solid var(--apple-border-subtle);
-      padding: 2.5rem 2rem;
+      padding: 2.25rem 2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 1.15rem;
     }
-    .v4-fps-media img {
-      max-width: 340px;
+    .v4-fps-toggle {
       width: 100%;
-      height: auto;
+      max-width: 340px;
+      background: #3f464b;
       border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 6px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+    .v4-fps-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #61686d;
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+    .v4-fps-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #3bb8f2 0%, #259ad7 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 2px 12px rgba(41, 168, 223, 0.45);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      pointer-events: none;
+    }
+    .v4-fps-toggle[data-fps="120"] .v4-fps-thumb {
+      transform: translateX(100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.52), 0 2px 16px rgba(59, 184, 242, 0.6);
+    }
+    .v4-fps-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.52);
+      font-family: var(--font-family);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.22s ease, transform 0.12s ease;
+    }
+    .v4-fps-btn:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .v4-fps-btn:active {
+      transform: scale(0.97);
+    }
+    .v4-fps-btn[aria-checked="true"] {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .v4-fps-btn:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: -2px;
+    }
+    .v4-fps-stage {
+      width: 100%;
+      max-width: 340px;
+      background: #0b0d11;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .v4-fps-canvas {
+      display: block;
+      width: 100%;
+      height: 76px;
+    }
+    .v4-fps-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      color: var(--apple-text-secondary);
+      font-family: var(--font-mono);
+    }
+    .v4-fps-badge {
+      color: #3bb8f2;
+      font-weight: 600;
+    }
+    .v4-fps-speed-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .v4-fps-speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--apple-text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .v4-fps-speed-btn.active {
+      background: rgba(59, 184, 242, 0.22);
+      color: #7dd3fc;
     }
     .v4-fps-caption {
       font-size: 0.85rem;
@@ -197,6 +1105,133 @@
       border-radius: 12px;
       display: block;
     }
+    .v4-p-card {
+      background: #1c1e24;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.85rem;
+      color: #f4f4f5;
+      font-size: 0.76rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .v4-p-card.collapsed .v4-p-body {
+      display: none;
+    }
+    .v4-p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+    .v4-p-card.collapsed .v4-p-head {
+      margin-bottom: 0;
+    }
+    .v4-p-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .v4-p-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+    .v4-p-box:last-child {
+      margin-bottom: 0;
+    }
+    .v4-p-pill-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .v4-p-pill-input {
+      width: 100%;
+      background: #474a52;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.34rem 1.7rem 0.34rem 0.65rem;
+      font-size: 0.72rem;
+      font-family: var(--font-family);
+      outline: none;
+      text-overflow: ellipsis;
+    }
+    .v4-p-pill-input:focus {
+      border-color: #38bdf8;
+    }
+    .v4-p-clear {
+      position: absolute;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #18181b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v4-p-clear:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .v4-p-trunc {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #f59e0b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.45rem;
+      cursor: help;
+    }
+    .v4-p-trunc.is-trainee {
+      color: #38bdf8;
+    }
+    .v4-p-status-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.38rem 0.65rem;
+      text-align: center;
+      font-size: 0.68rem;
+      color: #d4d4d8;
+      margin-top: 0.45rem;
+    }
+    .v4-p-joint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.45rem;
+    }
+    .v4-p-joint-chip {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #2e3138;
+      color: #d4d4d8;
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.62rem;
+      cursor: pointer;
+    }
+    .v4-p-joint-chip.active {
+      background: #6366f1;
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+    .v4-p-transport {
+      background: #1c1e24;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.6rem 0.75rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
     .v4-metrics-media {
       display: grid;
       grid-template-columns: 0.72fr 1.28fr;
@@ -273,8 +1308,7 @@
         <div class="apple-dropdown-col">
           <span class="apple-dropdown-eyebrow">Upcoming &amp; Roadmap</span>
           <ul class="apple-dropdown-list-secondary">
-            <li><a href="upcoming.html">Upcoming v4 Preview</a></li>
-            <li><a href="upcoming.html#more-v4">PDF Export, 60/120 FPS &amp; Motion AI</a></li>
+            <li><a href="upcoming.html">Upcoming v5.0.0</a></li>
             <li><a href="roadmap.html">v4.0–4.4 Roadmap</a></li>
             <li><a href="https://monogr.ph/s/4Dr8yxLzxa" target="_blank" rel="noopener noreferrer">Live Monograph Roadmap ↗</a></li>
           </ul>
@@ -330,12 +1364,155 @@
         <p>
           We&rsquo;ve redesigned the LeSoCo interface from the ground up so anyone&mdash;even without a technical background&mdash;can step in, record, and analyze motion effortlessly. From capturing a session to naming your files, the core workflow is now streamlined, with the redesigned Motion Editor and Split Screen arriving next in <strong>LeSoCo v4.1.0&ndash;v4.2.0</strong>.
         </p>
+        <p class="v4-demo-disclaimer">
+          <strong>Demo Preview:</strong> The interactive previews below are simplified web simulations for demonstration purposes only and are not the actual LeSoCo desktop application.
+        </p>
       </div>
 
       <!-- Full-Width Studio UI Showcase -->
       <div class="apple-screen-frame" style="margin: 0 auto 4.5rem;">
         <div class="apple-screen-inner">
-          <img src="images/v4-0-0-studio-ui.jpg" alt="LeSoCo Version 4.0.0 Redesigned Studio Workspace" />
+          <div class="v4-studio-app" id="v4StudioApp">
+            <canvas class="v4-studio-canvas" id="v4StudioCanvas" aria-label="Interactive 3D Athlete Viewport — drag to orbit, click joints when pinning"></canvas>
+
+            <!-- Top Toolbar -->
+            <div class="v4-st-topbar">
+              <div class="v4-st-pill-bar">
+                <strong style="color:#fff;">LeSoCo</strong>
+                <span class="v4-st-dot" id="v4StStatusDot"></span>
+                <span style="color:#a1a1aa;">COACH: <strong id="v4StCoachLbl" style="color:#e4e4e7;">None</strong> | TRAINEE: <strong id="v4StTraineeLbl" style="color:#38bdf8;">None</strong></span>
+                <span class="v4-st-badge-role" id="v4StRoleBadge">COACH</span>
+              </div>
+
+              <div class="v4-st-nav-seg" role="tablist" aria-label="Studio Mode">
+                <button type="button" class="v4-st-nav-btn active" data-st-tab="capture">Capture</button>
+                <button type="button" class="v4-st-nav-btn" data-st-tab="metrics">Metrics</button>
+              </div>
+
+              <div class="v4-st-actions">
+                <button type="button" class="v4-st-chip-btn amber" id="v4StSplitBtn" title="Toggle Dual Coach/Trainee Comparison">Split View</button>
+                <button type="button" class="v4-st-chip-btn" id="v4StFocusBtn" title="Toggle Focus Mode">Focus</button>
+                <button type="button" class="v4-st-chip-btn" id="v4StHelpBtn" title="Quick Controls">?</button>
+              </div>
+            </div>
+
+            <!-- Live Metrics Overlay (when Metrics tab is active) -->
+            <div class="v4-st-metrics-card" id="v4StMetricsCard">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.72rem; font-weight:700; color:#fff;">Live Motion Metrics</span>
+                <span style="font-size:0.64rem; color:#4ade80; font-weight:600;" id="v4StPostureBadge">On Target</span>
+              </div>
+              <div class="v4-st-metrics-grid">
+                <div class="v4-st-metric-box">
+                  <div class="v4-st-metric-val" id="v4StMetricShoulder">14.2&deg;</div>
+                  <div class="v4-st-metric-lbl">Shoulder</div>
+                </div>
+                <div class="v4-st-metric-box">
+                  <div class="v4-st-metric-val" id="v4StMetricArm">22.4&deg;</div>
+                  <div class="v4-st-metric-lbl">Arm Elev.</div>
+                </div>
+                <div class="v4-st-metric-box">
+                  <div class="v4-st-metric-val" id="v4StMetricKnee">38.0&deg;</div>
+                  <div class="v4-st-metric-lbl">Knee Flex</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left & Right Floating Panels -->
+            <div class="v4-st-workspace">
+              <!-- Left Panel: Capture & Clips -->
+              <aside class="v4-st-panel" id="v4StLeftPanel">
+                <div class="v4-st-panel-head">
+                  <span class="v4-st-panel-title">Capture &amp; Clips</span>
+                  <button type="button" class="v4-st-collapse-btn" data-collapse="v4StLeftPanel" aria-label="Collapse Capture & Clips">&minus;</button>
+                </div>
+                <div class="v4-st-panel-body">
+                  <div class="v4-st-role-switch">
+                    <button type="button" class="v4-st-role-btn" data-st-role="trainee">Trainee</button>
+                    <button type="button" class="v4-st-role-btn active-coach" data-st-role="coach">Coach</button>
+                  </div>
+
+                  <div class="v4-st-sec-label">Session Controls</div>
+                  <div class="v4-st-controls-row">
+                    <button type="button" class="v4-st-ctrl-btn rec" id="v4StRecBtn">&#9679; Record</button>
+                    <button type="button" class="v4-st-ctrl-btn" id="v4StStopBtn">&#9632; Stop</button>
+                    <button type="button" class="v4-st-ctrl-btn" id="v4StPlayBtn">&#9654; Play</button>
+                  </div>
+                  <button type="button" class="v4-st-new-btn" id="v4StNewBtn">New Session</button>
+
+                  <div class="v4-st-divider"></div>
+                  <div class="v4-st-sec-label">Clip Details &amp; Files</div>
+                  <input type="text" class="v4-st-mini-input" id="v4StClipInput" value="Coach_Benchmark" aria-label="Clip name" />
+                  <input type="text" class="v4-st-mini-input" id="v4StPersonInput" value="Coach" aria-label="Person name" />
+                  <div class="v4-st-two-btns">
+                    <button type="button" class="v4-st-save-clip" id="v4StSaveClipBtn">Save Clip</button>
+                    <button type="button" class="v4-st-open-clip" id="v4StOpenClipBtn">Load Demo</button>
+                  </div>
+
+                  <div class="v4-st-sec-label">Saved Clips</div>
+                  <select class="v4-st-mini-input" id="v4StSavedSelect" aria-label="Saved Clips">
+                    <option value="">-- Select Recording --</option>
+                    <option value="2026-12-09_Coach_Pass_01.lsc">2026-12-09_Coach_Pass_01.lsc</option>
+                    <option value="2026-12-09_Ishak_Pass_01.lsc">2026-12-09_Ishak_Pass_01.lsc</option>
+                  </select>
+
+                  <div class="v4-st-status-line" id="v4StStatusText">NEW SESSION READY &ndash; Press Record or Play</div>
+                </div>
+              </aside>
+
+              <!-- Right Panel: 3D Annotations -->
+              <aside class="v4-st-panel" id="v4StRightPanel">
+                <div class="v4-st-panel-head">
+                  <span class="v4-st-panel-title">3D Annotations</span>
+                  <button type="button" class="v4-st-collapse-btn" data-collapse="v4StRightPanel" aria-label="Collapse 3D Annotations">&minus;</button>
+                </div>
+                <div class="v4-st-panel-body">
+                  <div class="v4-st-sec-label">Step 1: Freeze &amp; Pin</div>
+                  <button type="button" class="v4-st-pin-btn" id="v4StPinBtn">Capture 3D Pin (O)</button>
+                  <div class="v4-st-hint" id="v4StPinHint">Freezes the current frame so you can click directly on any body part to pin a coaching note.</div>
+
+                  <div class="v4-st-divider"></div>
+                  <div class="v4-st-sec-label">Note Details</div>
+                  <div style="display:flex; gap:0.3rem; margin-bottom:0.35rem;">
+                    <input type="text" class="v4-st-mini-input" id="v4StNoteTag" value="Coach_Clip_Knee_01" style="margin-bottom:0; flex:1;" aria-label="Annotation tag" />
+                    <span id="v4StJointPill" style="background:#353840; border:1px solid rgba(255,255,255,0.1); border-radius:999px; padding:0.25rem 0.5rem; font-size:0.62rem; color:#a1a1aa; white-space:nowrap;">Right Knee</span>
+                  </div>
+                  <textarea class="v4-st-textarea" id="v4StNoteText" placeholder="Write coaching feedback or technique note..."></textarea>
+                  <button type="button" class="v4-st-save-note" id="v4StSaveNoteBtn">Save Note (V)</button>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Bottom Transport Bar -->
+            <div class="v4-st-transport">
+              <div class="v4-st-scrubber-row">
+                <span class="v4-st-frame-lbl" id="v4StFrameLbl">Frame: 0</span>
+                <input type="range" class="v4-st-range" id="v4StScrubber" min="0" max="180" value="0" aria-label="Timeline scrubber" />
+                <button type="button" class="v4-st-keypose-btn" id="v4StKeyPoseBtn">+ Key Pose</button>
+              </div>
+              <div class="v4-st-transport-row">
+                <div class="v4-st-tgroup">
+                  <button type="button" class="v4-st-tbtn" id="v4StTPlayBtn">&#9654; Play</button>
+                  <button type="button" class="v4-st-tbtn" id="v4StPrevFrame">&lt; 1f</button>
+                  <button type="button" class="v4-st-tbtn" id="v4StNextFrame">1f &gt;</button>
+                </div>
+
+                <div class="v4-st-anno-pill">
+                  <button type="button" class="v4-st-anno-arrow" id="v4StPrevAnno" aria-label="Previous annotation">&lt;</button>
+                  <span id="v4StAnnoStatus">No Annotations</span>
+                  <button type="button" class="v4-st-anno-arrow" id="v4StNextAnno" aria-label="Next annotation">&gt;</button>
+                </div>
+
+                <div class="v4-st-tgroup">
+                  <div class="v4-st-imu-toggle" id="v4StImuToggle" role="switch" aria-checked="false" tabindex="0">
+                    <span>RAW IMU</span>
+                    <span class="v4-st-imu-switch"></span>
+                  </div>
+                  <button type="button" class="v4-st-tbtn" id="v4StSpeedBtn">Speed 1.0x</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -352,12 +1529,121 @@
             <li><strong>Precision Transport Bar:</strong> Step frame-by-frame (<code>&lt; 1f</code> / <code>1f &gt;</code>), toggle <code>RAW IMU</code> telemetry, jump between annotations, and tune playback with the new <strong>Speed</strong> selector.</li>
           </ul>
         </div>
-        <div class="v4-panels-stack">
+        <div class="v4-panels-stack" id="v4PanelsDemo">
           <div class="v4-panels-pair">
-            <img src="images/v4-0-0-capture-clips.png" alt="LeSoCo v4.0.0 Capture and Clips Panel" />
-            <img src="images/v4-0-0-3d-annotations.png" alt="LeSoCo v4.0.0 3D Annotations Panel" />
+            <!-- Capture & Clips Panel -->
+            <div class="v4-p-card" id="v4PCaptureCard">
+              <div class="v4-p-head">
+                <span class="v4-p-title">Capture &amp; Clips</span>
+                <button type="button" class="v4-st-collapse-btn" id="v4PCapCollapse" aria-label="Collapse Capture & Clips">&lt;</button>
+              </div>
+              <div class="v4-p-body">
+                <div class="v4-st-role-switch" style="margin-bottom:0.55rem;">
+                  <button type="button" class="v4-st-role-btn" data-p-role="trainee">Trainee</button>
+                  <button type="button" class="v4-st-role-btn active-coach" data-p-role="coach">Coach</button>
+                </div>
+
+                <div class="v4-p-box">
+                  <div class="v4-st-sec-label">Session Controls</div>
+                  <div class="v4-st-controls-row">
+                    <button type="button" class="v4-st-ctrl-btn rec" id="v4PRecBtn">&#9679; Record</button>
+                    <button type="button" class="v4-st-ctrl-btn" id="v4PStopBtn">&#9632; Stop</button>
+                    <button type="button" class="v4-st-ctrl-btn" id="v4PPlayBtn" style="background:#22c55e; color:#052e16; border-color:#4ade80;">&#9654; Play</button>
+                  </div>
+                  <button type="button" class="v4-st-new-btn" id="v4PNewBtn" style="margin-bottom:0;">New Session</button>
+                </div>
+
+                <div class="v4-p-box">
+                  <div class="v4-st-sec-label">Clip Details &amp; Files</div>
+                  <div class="v4-p-trunc" id="v4PTruncLabel" title="COACH: PK_Ishak_Coach_v4_2026-12-09_Artificial_01">COACH: PK_Ishak_Coach_v4_2026-12-09_Artificial_01</div>
+
+                  <div class="v4-p-pill-wrap">
+                    <input type="text" class="v4-p-pill-input" id="v4PClipInput" value="PK_Ishak_Coach_v4_2026-12-09_Artificial_01" aria-label="Clip filename" />
+                    <button type="button" class="v4-p-clear" id="v4PClearClip" aria-label="Clear clip name">&times;</button>
+                  </div>
+                  <div class="v4-p-pill-wrap">
+                    <input type="text" class="v4-p-pill-input" id="v4PPersonInput" value="Ishak" aria-label="Person name" />
+                    <button type="button" class="v4-p-clear" id="v4PClearPerson" aria-label="Clear person">&times;</button>
+                  </div>
+
+                  <div class="v4-st-two-btns">
+                    <button type="button" class="v4-st-save-clip" id="v4PSaveClipBtn">Save Clip</button>
+                    <button type="button" class="v4-st-open-clip" id="v4POpenBtn">Open...</button>
+                  </div>
+
+                  <div class="v4-st-sec-label" style="margin-top:0.2rem;">Saved Clips</div>
+                  <select class="v4-p-pill-input" id="v4PSavedSelect" style="padding-right:0.65rem;" aria-label="Saved Clips">
+                    <option value="PK_Ishak_Coach_v4_2026-12-09_Artificial_01.lsc">PK_Ishak_Coach_v4_2026-12-09_Artificial_01.lsc</option>
+                    <option value="2026-12-09_Ishak_Pass_01.lsc">2026-12-09_Ishak_Pass_01.lsc</option>
+                  </select>
+                </div>
+
+                <div class="v4-p-status-box" id="v4PStatusBox">Ready to record or play.</div>
+              </div>
+            </div>
+
+            <!-- 3D Annotations Panel -->
+            <div class="v4-p-card" id="v4PAnnoCard">
+              <div class="v4-p-head">
+                <span class="v4-p-title">3D Annotations</span>
+                <button type="button" class="v4-st-collapse-btn" id="v4PAnnoCollapse" aria-label="Collapse 3D Annotations">&gt;</button>
+              </div>
+              <div class="v4-p-body">
+                <div class="v4-p-box">
+                  <div class="v4-st-sec-label">Step 1 &middot; Freeze &amp; Pin</div>
+                  <button type="button" class="v4-st-pin-btn" id="v4PPinBtn">Capture 3D Pin (O)</button>
+                  <div class="v4-st-hint" id="v4PPinHint" style="margin-bottom:0;">Freezes the current frame so you can click directly on any body part to pin a coaching note.</div>
+                </div>
+
+                <div class="v4-p-box">
+                  <div class="v4-st-sec-label">Note Details</div>
+                  <div style="display:flex; gap:0.3rem; margin-bottom:0.4rem;">
+                    <input type="text" class="v4-p-pill-input" id="v4PNoteTag" value="756,2,3_Sync_NZ0Y9_Anno_01_" style="padding-right:0.55rem;" aria-label="Annotation ID" />
+                    <input type="text" class="v4-p-pill-input" id="v4PJointInput" placeholder="e.g. Knee" style="max-width:86px; padding-right:0.55rem;" aria-label="Body part" />
+                  </div>
+                  <div class="v4-p-joint-chips" id="v4PJointChips">
+                    <button type="button" class="v4-p-joint-chip" data-joint="Knee">Knee</button>
+                    <button type="button" class="v4-p-joint-chip" data-joint="Shoulder">Shoulder</button>
+                    <button type="button" class="v4-p-joint-chip" data-joint="Ankle">Ankle</button>
+                    <button type="button" class="v4-p-joint-chip" data-joint="Hip">Hip</button>
+                  </div>
+                  <textarea class="v4-st-textarea" id="v4PNoteText" placeholder="Write coaching feedback or technique cues..."></textarea>
+                </div>
+
+                <button type="button" class="v4-st-save-note" id="v4PSaveNoteBtn">Save Note (V)</button>
+              </div>
+            </div>
           </div>
-          <img src="images/v4-0-0-transport-bar.png" alt="LeSoCo v4.0.0 Transport Bar with RAW IMU and Speed Selector" class="v4-transport-bar-img" />
+
+          <!-- Transport Bar -->
+          <div class="v4-p-transport">
+            <div class="v4-st-scrubber-row">
+              <span class="v4-st-frame-lbl" id="v4PFrameLbl">Frame: 0</span>
+              <input type="range" class="v4-st-range" id="v4PScrubber" min="0" max="180" value="0" aria-label="Transport scrubber" />
+              <button type="button" class="v4-st-keypose-btn" id="v4PKeyPoseBtn">+ Key Pose</button>
+            </div>
+            <div class="v4-st-transport-row">
+              <div class="v4-st-tgroup">
+                <button type="button" class="v4-st-tbtn" id="v4PTPlayBtn" style="background:#22c55e; color:#052e16; border-color:#4ade80;">&#9654; Play</button>
+                <button type="button" class="v4-st-tbtn" id="v4PPrevFrame">&lt; 1f</button>
+                <button type="button" class="v4-st-tbtn" id="v4PNextFrame">1f &gt;</button>
+              </div>
+
+              <div class="v4-st-anno-pill">
+                <button type="button" class="v4-st-anno-arrow" id="v4PPrevAnno" aria-label="Previous annotation">&lt;</button>
+                <span id="v4PAnnoStatus">No Annotations</span>
+                <button type="button" class="v4-st-anno-arrow" id="v4PNextAnno" aria-label="Next annotation">&gt;</button>
+              </div>
+
+              <div class="v4-st-tgroup">
+                <div class="v4-st-imu-toggle" id="v4PImuToggle" role="switch" aria-checked="false" tabindex="0">
+                  <span>RAW IMU</span>
+                  <span class="v4-st-imu-switch"></span>
+                </div>
+                <button type="button" class="v4-st-tbtn" id="v4PSpeedBtn">Speed 1.0x</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -440,7 +1726,23 @@
           </ul>
         </div>
         <div class="v4-fps-media">
-          <img src="images/v4-0-0-fps-toggle.jpg" alt="LeSoCo v4.0.0 60 FPS and 120 FPS Recording Toggle" />
+          <div class="v4-fps-toggle" id="v4FpsToggle" data-fps="60" role="radiogroup" aria-label="Capture Frame Rate">
+            <div class="v4-fps-track">
+              <div class="v4-fps-thumb" aria-hidden="true"></div>
+              <button type="button" class="v4-fps-btn" role="radio" aria-checked="true" data-fps-value="60">60 FPS</button>
+              <button type="button" class="v4-fps-btn" role="radio" aria-checked="false" data-fps-value="120">120 FPS</button>
+            </div>
+          </div>
+          <div class="v4-fps-stage" aria-label="Live frame-rate smoothness preview">
+            <canvas class="v4-fps-canvas" id="v4FpsCanvas" width="340" height="76"></canvas>
+            <div class="v4-fps-meta">
+              <span id="v4FpsReadout"><span class="v4-fps-badge">60 FPS</span> &middot; 16.67 ms/frame</span>
+              <div class="v4-fps-speed-group" role="group" aria-label="Preview playback speed">
+                <button type="button" class="v4-fps-speed-btn active" data-speed="0.25">0.25&times; Slow-Mo</button>
+                <button type="button" class="v4-fps-speed-btn" data-speed="1">1&times; Live</button>
+              </div>
+            </div>
+          </div>
           <span class="v4-fps-caption">Switch seamlessly between 60 FPS and 120 FPS capture modes.</span>
         </div>
       </div>
@@ -463,9 +1765,125 @@
             </a>
           </div>
         </div>
-        <div class="v4-dual-media">
-          <img src="images/v4-0-0-save-simple-kick.jpg" alt="Save Motion Clip Simple Kick Dialog" />
-          <img src="images/v4-0-0-save-penalty.jpg" alt="Save Motion Clip Penalty Dialog" />
+        <div class="v4-save-media">
+          <div class="v4-save-dialog" id="v4SaveDialog" data-mode="simple">
+            <div class="v4-save-header">
+              <h4>Save Motion Clip</h4>
+              <div class="v4-save-sub">Log the kick outcome &amp; cause, or edit the file name directly:</div>
+              <div class="v4-save-preview">Saves as: <code id="v4SavePreview">2026-12-09_Ishak_Pass_01.lsc</code></div>
+            </div>
+
+            <div class="v4-save-mode-track" role="tablist" aria-label="Save Motion Clip Mode">
+              <div class="v4-save-mode-thumb" aria-hidden="true"></div>
+              <button type="button" class="v4-save-mode-btn" role="tab" aria-selected="true" data-save-mode="simple">Simple Kick</button>
+              <button type="button" class="v4-save-mode-btn" role="tab" aria-selected="false" data-save-mode="penalty">Penalty</button>
+            </div>
+
+            <div class="v4-save-eyebrow">QUICK COACHING SAVE</div>
+
+            <div class="v4-save-form">
+              <div class="v4-save-row v4-save-row-filename">
+                <label class="v4-save-label" for="v4SaveFileName">File Name:</label>
+                <div class="v4-save-input-group">
+                  <input type="text" id="v4SaveFileName" class="v4-save-control" value="2026-12-09_Ishak_Pass_01" />
+                  <button type="button" id="v4SaveAutoBtn" class="v4-save-auto-btn is-auto" title="Auto-generate filename from fields">Auto</button>
+                </div>
+              </div>
+
+              <div class="v4-save-row">
+                <label class="v4-save-label" for="v4SavePerson">Person:</label>
+                <select id="v4SavePerson" class="v4-save-control">
+                  <option value="Ishak" selected>Ishak</option>
+                  <option value="Ali">Ali</option>
+                  <option value="Marcus">Marcus</option>
+                  <option value="Elena">Elena</option>
+                </select>
+              </div>
+
+              <div class="v4-save-row" data-mode-only="simple">
+                <label class="v4-save-label" for="v4SaveMotion">Motion:</label>
+                <select id="v4SaveMotion" class="v4-save-control">
+                  <option value="Pass" selected>Pass</option>
+                  <option value="Shot">Shot</option>
+                  <option value="FreeKick">Free Kick</option>
+                  <option value="Cross">Cross</option>
+                  <option value="Dribble">Dribble</option>
+                </select>
+              </div>
+
+              <div class="v4-save-row" data-mode-only="penalty" style="display: none;">
+                <label class="v4-save-label" for="v4SaveTarget">Intended Target:</label>
+                <select id="v4SaveTarget" class="v4-save-control">
+                  <option value="UL" selected>UL</option>
+                  <option value="UR">UR</option>
+                  <option value="LL">LL</option>
+                  <option value="LR">LR</option>
+                  <option value="Center">Center</option>
+                </select>
+              </div>
+
+              <div class="v4-save-row" data-mode-only="penalty" style="display: none;">
+                <label class="v4-save-label" for="v4SaveOutcome">Outcome:</label>
+                <select id="v4SaveOutcome" class="v4-save-control">
+                  <option value="Goal" selected>Goal</option>
+                  <option value="Saved">Saved</option>
+                  <option value="MissedWide">Missed Wide</option>
+                  <option value="Crossbar">Crossbar</option>
+                  <option value="Post">Post</option>
+                </select>
+              </div>
+
+              <div class="v4-save-row" data-mode-only="penalty" style="display: none;">
+                <label class="v4-save-label" for="v4SaveCause">What Caused It:</label>
+                <select id="v4SaveCause" class="v4-save-control">
+                  <option value="" selected>e.g. Leaned back, Plant foot too far...</option>
+                  <option value="Leaned back">Leaned back</option>
+                  <option value="Plant foot too far">Plant foot too far</option>
+                  <option value="Opened hips early">Opened hips early</option>
+                  <option value="Clean strike">Clean strike</option>
+                </select>
+              </div>
+
+              <div class="v4-save-row">
+                <label class="v4-save-label" for="v4SaveTake">Take #:</label>
+                <input type="text" id="v4SaveTake" class="v4-save-control" value="01" />
+              </div>
+
+              <div class="v4-save-accordion" id="v4SaveAccordion" data-mode-only="penalty" style="display: none;">
+                <button type="button" class="v4-save-accordion-btn" id="v4SaveAccordionBtn" aria-expanded="false">
+                  <span>Advanced / Research Metadata (Optional)</span>
+                  <span id="v4SaveChevron">&#9662;</span>
+                </button>
+                <div class="v4-save-accordion-panel">
+                  <div class="v4-save-row">
+                    <label class="v4-save-label" for="v4SaveFoot">Kicking Foot:</label>
+                    <select id="v4SaveFoot" class="v4-save-control">
+                      <option value="Right" selected>Right</option>
+                      <option value="Left">Left</option>
+                    </select>
+                  </div>
+                  <div class="v4-save-row">
+                    <label class="v4-save-label" for="v4SaveSurface">Surface:</label>
+                    <select id="v4SaveSurface" class="v4-save-control">
+                      <option value="Turf" selected>Turf</option>
+                      <option value="Natural Grass">Natural Grass</option>
+                      <option value="Indoor">Indoor</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="v4-save-toast" id="v4SaveToast" role="status" aria-live="polite"></div>
+
+            <div class="v4-save-footer">
+              <button type="button" class="v4-save-btn v4-save-btn-secondary" id="v4SaveHelpBtn">Help</button>
+              <div class="v4-save-footer-right">
+                <button type="button" class="v4-save-btn v4-save-btn-secondary" id="v4SaveCancelBtn">Cancel</button>
+                <button type="button" class="v4-save-btn v4-save-btn-primary" id="v4SaveConfirmBtn">Save</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -534,6 +1952,1046 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function initFpsDemo() {
+      const toggle = document.getElementById('v4FpsToggle');
+      const canvas = document.getElementById('v4FpsCanvas');
+      const readout = document.getElementById('v4FpsReadout');
+      if (!toggle || !canvas || !readout) return;
+
+      const fpsButtons = toggle.querySelectorAll('.v4-fps-btn');
+      const speedButtons = document.querySelectorAll('.v4-fps-speed-btn');
+      const ctx = canvas.getContext('2d');
+
+      let currentFps = 60;
+      let playbackSpeed = 0.25;
+      let audioCtx = null;
+
+      function playSwitchTick(fps) {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(fps === 120 ? 640 : 420, now);
+          osc.frequency.exponentialRampToValueAtTime(fps === 120 ? 920 : 280, now + 0.045);
+
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } catch (_) {
+          // Ignore audio errors when blocked by browser autoplay policy
+        }
+      }
+
+      function updateReadout() {
+        const ms = (1000 / currentFps).toFixed(2);
+        const suffix = currentFps === 120 ? '2\u00d7 Detail' : 'Standard';
+        readout.innerHTML = `<span class="v4-fps-badge">${currentFps} FPS</span> &middot; ${ms} ms &middot; ${suffix}`;
+      }
+
+      function setFps(fps, withSound) {
+        if (fps === currentFps) return;
+        currentFps = fps;
+        toggle.setAttribute('data-fps', String(fps));
+        fpsButtons.forEach((btn) => {
+          const active = Number(btn.dataset.fpsValue) === fps;
+          btn.setAttribute('aria-checked', String(active));
+        });
+        updateReadout();
+        if (withSound) playSwitchTick(fps);
+      }
+
+      fpsButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setFps(Number(btn.dataset.fpsValue), true));
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = currentFps === 60 ? 120 : 60;
+          setFps(next, true);
+          const targetBtn = toggle.querySelector(`[data-fps-value="${next}"]`);
+          if (targetBtn) targetBtn.focus();
+        }
+      });
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playbackSpeed = Number(btn.dataset.speed);
+          speedButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // HiDPI canvas sizing
+      const logicalW = 340;
+      const logicalH = 76;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = logicalW * dpr;
+      canvas.height = logicalH * dpr;
+      ctx.scale(dpr, dpr);
+
+      let simTimeMs = 0;
+      let lastRafTime = performance.now();
+      let accumulator = 0;
+      let puckX = logicalW / 2;
+      const trail = [];
+
+      function samplePosition(tMs) {
+        const pad = 26;
+        const span = logicalW - pad * 2;
+        const omega = 0.0052; // high-velocity sweep
+        const norm = 0.5 + 0.5 * Math.sin(tMs * omega);
+        return pad + norm * span;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, logicalW, logicalH);
+
+        const midY = logicalH / 2;
+
+        // Subtle ruler ticks
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(20, midY);
+        ctx.lineTo(logicalW - 20, midY);
+        ctx.stroke();
+
+        for (let x = 26; x <= logicalW - 26; x += 24) {
+          ctx.beginPath();
+          ctx.moveTo(x, midY - 4);
+          ctx.lineTo(x, midY + 4);
+          ctx.stroke();
+        }
+
+        // Captured frame sample trail
+        const maxAge = 320;
+        for (let i = 0; i < trail.length; i++) {
+          const pt = trail[i];
+          const age = simTimeMs - pt.t;
+          if (age > maxAge) continue;
+          const alpha = Math.max(0, 1 - age / maxAge) * 0.45;
+          ctx.fillStyle = `rgba(59, 184, 242, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, midY, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Active motion puck
+        ctx.save();
+        ctx.shadowColor = 'rgba(59, 184, 242, 0.75)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#3bb8f2';
+        ctx.beginPath();
+        ctx.arc(puckX, midY, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(puckX, midY, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function tick(now) {
+        const dt = Math.min(now - lastRafTime, 64);
+        lastRafTime = now;
+
+        if (!document.hidden) {
+          const stepMs = 1000 / currentFps;
+          accumulator += dt * playbackSpeed;
+
+          while (accumulator >= stepMs) {
+            simTimeMs += stepMs;
+            accumulator -= stepMs;
+            puckX = samplePosition(simTimeMs);
+            trail.push({ x: puckX, t: simTimeMs });
+            if (trail.length > 48) trail.shift();
+          }
+
+          draw();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      updateReadout();
+      puckX = samplePosition(0);
+      draw();
+      requestAnimationFrame(tick);
+    })();
+
+    (function initSaveDialog() {
+      const dialog = document.getElementById('v4SaveDialog');
+      if (!dialog) return;
+
+      const modeBtns = dialog.querySelectorAll('.v4-save-mode-btn');
+      const previewEl = document.getElementById('v4SavePreview');
+      const fileInput = document.getElementById('v4SaveFileName');
+      const autoBtn = document.getElementById('v4SaveAutoBtn');
+      const personEl = document.getElementById('v4SavePerson');
+      const motionEl = document.getElementById('v4SaveMotion');
+      const targetEl = document.getElementById('v4SaveTarget');
+      const outcomeEl = document.getElementById('v4SaveOutcome');
+      const causeEl = document.getElementById('v4SaveCause');
+      const takeEl = document.getElementById('v4SaveTake');
+      const accordion = document.getElementById('v4SaveAccordion');
+      const accordionBtn = document.getElementById('v4SaveAccordionBtn');
+      const chevron = document.getElementById('v4SaveChevron');
+      const toast = document.getElementById('v4SaveToast');
+      const helpBtn = document.getElementById('v4SaveHelpBtn');
+      const cancelBtn = document.getElementById('v4SaveCancelBtn');
+      const saveBtn = document.getElementById('v4SaveConfirmBtn');
+
+      let mode = 'simple';
+      let autoMode = true;
+      let toastTimer = null;
+      const dateStr = '2026-12-09';
+
+      function padTake(val) {
+        const cleaned = String(val).replace(/\D/g, '');
+        if (!cleaned) return '01';
+        return cleaned.padStart(2, '0');
+      }
+
+      function buildAutoName() {
+        const person = personEl.value || 'Ishak';
+        const take = padTake(takeEl.value);
+        if (mode === 'simple') {
+          return `${dateStr}_${person}_${motionEl.value}_${take}`;
+        }
+        return `${dateStr}_${person}_Target-${targetEl.value}_${outcomeEl.value}_${take}`;
+      }
+
+      function syncPreview() {
+        if (autoMode) {
+          fileInput.value = buildAutoName();
+        }
+        const cleanBase = fileInput.value.trim().replace(/\.lsc$/i, '') || 'untitled';
+        previewEl.textContent = `${cleanBase}.lsc`;
+      }
+
+      function showToast(msg, isInfo) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toast.textContent = msg;
+        toast.classList.toggle('is-info', Boolean(isInfo));
+        toast.classList.add('visible');
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('visible');
+        }, 3400);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        dialog.setAttribute('data-mode', nextMode);
+        modeBtns.forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.dataset.saveMode === nextMode));
+        });
+        dialog.querySelectorAll('[data-mode-only]').forEach((el) => {
+          const match = el.dataset.modeOnly === nextMode;
+          el.style.display = match ? '' : 'none';
+        });
+        syncPreview();
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.saveMode));
+      });
+
+      [personEl, motionEl, targetEl, outcomeEl, takeEl].forEach((el) => {
+        el.addEventListener('change', syncPreview);
+        el.addEventListener('input', syncPreview);
+      });
+
+      fileInput.addEventListener('input', () => {
+        autoMode = false;
+        autoBtn.classList.remove('is-auto');
+        syncPreview();
+      });
+
+      autoBtn.addEventListener('click', () => {
+        autoMode = true;
+        autoBtn.classList.add('is-auto');
+        takeEl.value = padTake(takeEl.value);
+        syncPreview();
+      });
+
+      accordionBtn.addEventListener('click', () => {
+        const isOpen = accordion.classList.toggle('open');
+        accordionBtn.setAttribute('aria-expanded', String(isOpen));
+        chevron.innerHTML = isOpen ? '&#9652;' : '&#9662;';
+      });
+
+      helpBtn.addEventListener('click', () => {
+        showToast('Pick a mode & selectors to auto-name clips, or type a custom name and click Auto to re-sync.', true);
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        personEl.value = 'Ishak';
+        motionEl.value = 'Pass';
+        targetEl.value = 'UL';
+        outcomeEl.value = 'Goal';
+        causeEl.value = '';
+        takeEl.value = '01';
+        autoMode = true;
+        autoBtn.classList.add('is-auto');
+        toast.classList.remove('visible');
+        syncPreview();
+      });
+
+      saveBtn.addEventListener('click', () => {
+        syncPreview();
+        const savedName = previewEl.textContent;
+        showToast(`Saved ${savedName}`, false);
+        const nextNum = (parseInt(takeEl.value, 10) || 1) + 1;
+        takeEl.value = String(nextNum).padStart(2, '0');
+        syncPreview();
+      });
+
+      syncPreview();
+    })();
+
+    (function initStudioWorkspace() {
+      const app = document.getElementById('v4StudioApp');
+      const canvas = document.getElementById('v4StudioCanvas');
+      if (!app || !canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const statusDot = document.getElementById('v4StStatusDot');
+      const coachLbl = document.getElementById('v4StCoachLbl');
+      const traineeLbl = document.getElementById('v4StTraineeLbl');
+      const roleBadge = document.getElementById('v4StRoleBadge');
+      const statusText = document.getElementById('v4StStatusText');
+      const frameLbl = document.getElementById('v4StFrameLbl');
+      const scrubber = document.getElementById('v4StScrubber');
+
+      const metricsCard = document.getElementById('v4StMetricsCard');
+      const mShoulder = document.getElementById('v4StMetricShoulder');
+      const mArm = document.getElementById('v4StMetricArm');
+      const mKnee = document.getElementById('v4StMetricKnee');
+
+      const recBtn = document.getElementById('v4StRecBtn');
+      const stopBtn = document.getElementById('v4StStopBtn');
+      const playBtn = document.getElementById('v4StPlayBtn');
+      const tPlayBtn = document.getElementById('v4StTPlayBtn');
+      const newBtn = document.getElementById('v4StNewBtn');
+      const saveClipBtn = document.getElementById('v4StSaveClipBtn');
+      const openClipBtn = document.getElementById('v4StOpenClipBtn');
+      const savedSelect = document.getElementById('v4StSavedSelect');
+      const clipInput = document.getElementById('v4StClipInput');
+      const personInput = document.getElementById('v4StPersonInput');
+
+      const pinBtn = document.getElementById('v4StPinBtn');
+      const pinHint = document.getElementById('v4StPinHint');
+      const noteTag = document.getElementById('v4StNoteTag');
+      const jointPill = document.getElementById('v4StJointPill');
+      const noteText = document.getElementById('v4StNoteText');
+      const saveNoteBtn = document.getElementById('v4StSaveNoteBtn');
+      const annoStatus = document.getElementById('v4StAnnoStatus');
+      const imuToggle = document.getElementById('v4StImuToggle');
+      const speedBtn = document.getElementById('v4StSpeedBtn');
+
+      const speeds = [0.25, 0.5, 1.0, 2.0];
+      let speedIdx = 2;
+      let frame = 0;
+      const maxFrame = 180;
+      let isPlaying = false;
+      let isRecording = false;
+      let rawImu = false;
+      let splitView = false;
+      let pinMode = false;
+      let activeRole = 'coach';
+      let yaw = 0.15;
+      let selectedJoint = 'Right Knee';
+      let annotations = [];
+      let annoIndex = -1;
+      let lastScreenJoints = [];
+
+      function resizeCanvas() {
+        const rect = app.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function computePose(f, offsetPhase) {
+        const t = (f / maxFrame) * Math.PI * 2 + (offsetPhase || 0);
+        const kickSwing = Math.sin(t) * 0.55;
+        const armSwing = Math.sin(t + Math.PI) * 0.35;
+        const bounce = Math.abs(Math.sin(t)) * 4;
+
+        // 3D local coordinates (x: right, y: up from ground, z: forward)
+        const joints = {
+          'Pelvis':        { x: 0, y: 92 - bounce, z: 0 },
+          'Spine':         { x: 0, y: 120 - bounce, z: kickSwing * 4 },
+          'Head':          { x: 0, y: 158 - bounce, z: kickSwing * 6 },
+          'Left Shoulder': { x: -20, y: 136 - bounce, z: armSwing * 14 },
+          'Right Shoulder':{ x: 20, y: 136 - bounce, z: -armSwing * 14 },
+          'Left Elbow':    { x: -27, y: 112 - bounce, z: armSwing * 28 },
+          'Right Elbow':   { x: 27, y: 112 - bounce, z: -armSwing * 28 },
+          'Left Hand':     { x: -30, y: 88 - bounce, z: armSwing * 42 },
+          'Right Hand':    { x: 30, y: 88 - bounce, z: -armSwing * 42 },
+          'Left Hip':      { x: -11, y: 88 - bounce, z: 0 },
+          'Right Hip':     { x: 11, y: 88 - bounce, z: 0 },
+          'Left Knee':     { x: -12, y: 48 - bounce * 0.5, z: -kickSwing * 18 },
+          'Right Knee':    { x: 12, y: 48 - bounce * 0.5, z: kickSwing * 26 },
+          'Left Ankle':    { x: -13, y: 8, z: -kickSwing * 24 },
+          'Right Ankle':   { x: 13, y: 8 + Math.max(0, kickSwing) * 18, z: kickSwing * 48 }
+        };
+        return joints;
+      }
+
+      function projectPoint(pt, cx, groundY, yawAngle, scale) {
+        const cos = Math.cos(yawAngle);
+        const sin = Math.sin(yawAngle);
+        const rx = pt.x * cos - pt.z * sin;
+        const rz = pt.x * sin + pt.z * cos;
+        const persp = 420 / (420 + rz);
+        return {
+          x: cx + rx * persp * scale,
+          y: groundY - pt.y * persp * scale,
+          z: rz
+        };
+      }
+
+      function drawLimb(p1, p2, width, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+
+      function drawRig(pose, cx, groundY, yawAngle, scale, isGhost) {
+        const proj = {};
+        Object.keys(pose).forEach((k) => {
+          proj[k] = projectPoint(pose[k], cx, groundY, yawAngle, scale);
+        });
+
+        ctx.save();
+        if (isGhost) ctx.globalAlpha = 0.45;
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(cx + Math.sin(yawAngle) * 12, groundY + 4, 34 * scale, 9 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const skin = isGhost ? '#38bdf8' : '#d6a37c';
+        const jersey = isGhost ? '#0284c7' : '#b91c1c';
+        const shorts = isGhost ? '#0369a1' : '#991b1b';
+        const socks = isGhost ? '#7dd3fc' : '#e4e4e7';
+
+        // Legs
+        drawLimb(proj['Left Hip'], proj['Left Knee'], 11 * scale, shorts);
+        drawLimb(proj['Right Hip'], proj['Right Knee'], 11 * scale, shorts);
+        drawLimb(proj['Left Knee'], proj['Left Ankle'], 8 * scale, socks);
+        drawLimb(proj['Right Knee'], proj['Right Ankle'], 8 * scale, socks);
+
+        // Torso
+        ctx.fillStyle = jersey;
+        ctx.beginPath();
+        ctx.moveTo(proj['Left Shoulder'].x, proj['Left Shoulder'].y);
+        ctx.lineTo(proj['Right Shoulder'].x, proj['Right Shoulder'].y);
+        ctx.lineTo(proj['Right Hip'].x, proj['Right Hip'].y);
+        ctx.lineTo(proj['Left Hip'].x, proj['Left Hip'].y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Arms
+        drawLimb(proj['Left Shoulder'], proj['Left Elbow'], 7.5 * scale, jersey);
+        drawLimb(proj['Right Shoulder'], proj['Right Elbow'], 7.5 * scale, jersey);
+        drawLimb(proj['Left Elbow'], proj['Left Hand'], 6 * scale, skin);
+        drawLimb(proj['Right Elbow'], proj['Right Hand'], 6 * scale, skin);
+
+        // Head
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.arc(proj['Head'].x, proj['Head'].y, 11.5 * scale, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!isGhost) {
+          ctx.fillStyle = '#4b3621';
+          ctx.beginPath();
+          ctx.arc(proj['Head'].x, proj['Head'].y - 4 * scale, 10 * scale, Math.PI, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // RAW IMU Sensor Overlay
+        if (rawImu && !isGhost) {
+          const imuKeys = ['Head', 'Spine', 'Pelvis', 'Left Shoulder', 'Right Shoulder', 'Left Elbow', 'Right Elbow', 'Left Knee', 'Right Knee', 'Left Ankle', 'Right Ankle'];
+          imuKeys.forEach((k) => {
+            const p = proj[k];
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          });
+        }
+
+        // Pinned 3D Annotations
+        if (!isGhost) {
+          annotations.forEach((a, idx) => {
+            const p = proj[a.joint];
+            if (!p) return;
+            const isCurrent = Math.abs(a.frame - frame) <= 6;
+            ctx.fillStyle = isCurrent ? '#4ade80' : '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, isCurrent ? 6.5 : 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#111827';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            if (isCurrent) {
+              ctx.fillStyle = 'rgba(17, 24, 39, 0.88)';
+              ctx.fillRect(p.x + 10, p.y - 12, 118, 20);
+              ctx.fillStyle = '#4ade80';
+              ctx.font = '600 10px -apple-system, sans-serif';
+              ctx.fillText(`#${idx + 1} ${a.joint}`, p.x + 15, p.y + 1);
+            }
+          });
+        }
+
+        ctx.restore();
+        return proj;
+      }
+
+      function renderScene() {
+        const w = app.clientWidth;
+        const h = app.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const groundY = h * 0.72;
+        const scale = Math.min(1.65, Math.max(1.05, h / 370));
+
+        if (splitView) {
+          drawRig(computePose(frame, 0.35), cx + 48, groundY, yaw, scale, true);
+        }
+        const mainPose = computePose(frame, 0);
+        const proj = drawRig(mainPose, splitView ? cx - 36 : cx, groundY, yaw, scale, false);
+        lastScreenJoints = Object.keys(proj).map((name) => ({ name, x: proj[name].x, y: proj[name].y }));
+
+        // Update live metrics
+        const t = (frame / maxFrame) * Math.PI * 2;
+        mShoulder.textContent = `${(12 + Math.sin(t) * 6.5).toFixed(1)}\u00b0`;
+        mArm.textContent = `${(22 + Math.cos(t) * 8.2).toFixed(1)}\u00b0`;
+        mKnee.textContent = `${(35 + Math.abs(Math.sin(t)) * 28.0).toFixed(1)}\u00b0`;
+      }
+
+      function syncFrameUI() {
+        const f = Math.round(frame);
+        frameLbl.textContent = `Frame: ${f}`;
+        scrubber.value = String(f);
+        renderScene();
+      }
+
+      function setPlayState(playing, recording) {
+        isPlaying = playing;
+        isRecording = recording;
+        statusDot.classList.toggle('recording', recording);
+        recBtn.classList.toggle('active', recording);
+        const label = playing ? '\u275a\u275a Pause' : '\u25b6 Play';
+        playBtn.textContent = label;
+        tPlayBtn.textContent = label;
+        if (recording) {
+          statusText.textContent = `RECORDING ${activeRole.toUpperCase()}...`;
+        } else if (playing) {
+          statusText.textContent = `PLAYING @ ${speeds[speedIdx].toFixed(2)}x`;
+        } else {
+          statusText.textContent = 'PAUSED \u2013 Scrub timeline or pin 3D notes';
+        }
+      }
+
+      // Role switch (Trainee / Coach)
+      app.querySelectorAll('[data-st-role]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.dataset.stRole;
+          app.querySelectorAll('[data-st-role]').forEach((b) => {
+            b.classList.remove('active-coach', 'active-trainee');
+          });
+          btn.classList.add(activeRole === 'coach' ? 'active-coach' : 'active-trainee');
+          roleBadge.textContent = activeRole.toUpperCase();
+          roleBadge.classList.toggle('is-trainee', activeRole === 'trainee');
+          personInput.value = activeRole === 'coach' ? 'Coach' : 'Ishak';
+          clipInput.value = activeRole === 'coach' ? 'Coach_Benchmark' : 'Ishak_Pass_01';
+        });
+      });
+
+      // Topbar tabs (Capture / Metrics)
+      app.querySelectorAll('[data-st-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          app.querySelectorAll('[data-st-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          metricsCard.classList.toggle('visible', btn.dataset.stTab === 'metrics');
+        });
+      });
+
+      // Split View & Focus & Help
+      document.getElementById('v4StSplitBtn').addEventListener('click', function () {
+        splitView = !splitView;
+        this.classList.toggle('active', splitView);
+        renderScene();
+      });
+      document.getElementById('v4StFocusBtn').addEventListener('click', function () {
+        const focused = app.classList.toggle('focus-mode');
+        this.classList.toggle('active-dark', focused);
+      });
+      document.getElementById('v4StHelpBtn').addEventListener('click', () => {
+        statusText.textContent = 'Drag viewport to orbit \u2022 Click Capture 3D Pin to tag joints';
+      });
+
+      // Collapse buttons
+      app.querySelectorAll('[data-collapse]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.collapse);
+          const collapsed = panel.classList.toggle('collapsed');
+          btn.innerHTML = collapsed ? '+' : '&minus;';
+        });
+      });
+
+      // Session Controls
+      recBtn.addEventListener('click', () => setPlayState(true, true));
+      stopBtn.addEventListener('click', () => {
+        setPlayState(false, false);
+        statusText.textContent = `STOPPED at Frame ${Math.round(frame)} \u2013 Ready to Save Clip`;
+      });
+      function togglePlay() {
+        setPlayState(!isPlaying, false);
+      }
+      playBtn.addEventListener('click', togglePlay);
+      tPlayBtn.addEventListener('click', togglePlay);
+
+      newBtn.addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = 0;
+        syncFrameUI();
+        statusText.textContent = 'NEW SESSION READY \u2013 Press Record or Play';
+      });
+
+      saveClipBtn.addEventListener('click', () => {
+        const name = `${clipInput.value.trim() || 'Clip'}.lsc`;
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        savedSelect.appendChild(opt);
+        savedSelect.value = name;
+        if (activeRole === 'coach') coachLbl.textContent = personInput.value || 'Coach';
+        else traineeLbl.textContent = personInput.value || 'Trainee';
+        statusText.textContent = `SAVED: ${name}`;
+      });
+
+      openClipBtn.addEventListener('click', () => {
+        savedSelect.value = '2026-12-09_Coach_Pass_01.lsc';
+        coachLbl.textContent = 'Coach';
+        setPlayState(true, false);
+      });
+
+      savedSelect.addEventListener('change', () => {
+        if (!savedSelect.value) return;
+        if (savedSelect.value.includes('Coach')) coachLbl.textContent = 'Coach';
+        else traineeLbl.textContent = 'Ishak';
+        frame = 24;
+        setPlayState(true, false);
+      });
+
+      // Transport Controls
+      scrubber.addEventListener('input', () => {
+        frame = Number(scrubber.value);
+        syncFrameUI();
+      });
+      document.getElementById('v4StPrevFrame').addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = Math.max(0, Math.round(frame) - 1);
+        syncFrameUI();
+      });
+      document.getElementById('v4StNextFrame').addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = Math.min(maxFrame, Math.round(frame) + 1);
+        syncFrameUI();
+      });
+      document.getElementById('v4StKeyPoseBtn').addEventListener('click', () => {
+        statusText.textContent = `KEY POSE MARKED @ Frame ${Math.round(frame)}`;
+      });
+
+      function toggleImu() {
+        rawImu = !rawImu;
+        imuToggle.classList.toggle('on', rawImu);
+        imuToggle.setAttribute('aria-checked', String(rawImu));
+        renderScene();
+      }
+      imuToggle.addEventListener('click', toggleImu);
+      imuToggle.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          toggleImu();
+        }
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = `Speed ${speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+      });
+
+      // 3D Annotations
+      pinBtn.addEventListener('click', () => {
+        pinMode = !pinMode;
+        pinBtn.classList.toggle('active', pinMode);
+        canvas.classList.toggle('pin-mode', pinMode);
+        if (pinMode) {
+          setPlayState(false, false);
+          pinHint.textContent = 'Pin Mode active: click any joint on the athlete to select it.';
+        } else {
+          pinHint.textContent = 'Freezes the current frame so you can click directly on any body part to pin a coaching note.';
+        }
+      });
+
+      saveNoteBtn.addEventListener('click', () => {
+        const text = noteText.value.trim() || 'Keep plant foot aligned with target';
+        annotations.push({ frame: Math.round(frame), joint: selectedJoint, text });
+        annoIndex = annotations.length - 1;
+        annoStatus.textContent = `${annoIndex + 1} / ${annotations.length}: ${selectedJoint}`;
+        noteText.value = '';
+        pinMode = false;
+        pinBtn.classList.remove('active');
+        canvas.classList.remove('pin-mode');
+        statusText.textContent = `PINNED NOTE @ Frame ${Math.round(frame)} (${selectedJoint})`;
+        renderScene();
+      });
+
+      document.getElementById('v4StPrevAnno').addEventListener('click', () => {
+        if (!annotations.length) return;
+        annoIndex = (annoIndex - 1 + annotations.length) % annotations.length;
+        frame = annotations[annoIndex].frame;
+        annoStatus.textContent = `${annoIndex + 1} / ${annotations.length}: ${annotations[annoIndex].joint}`;
+        syncFrameUI();
+      });
+      document.getElementById('v4StNextAnno').addEventListener('click', () => {
+        if (!annotations.length) return;
+        annoIndex = (annoIndex + 1) % annotations.length;
+        frame = annotations[annoIndex].frame;
+        annoStatus.textContent = `${annoIndex + 1} / ${annotations.length}: ${annotations[annoIndex].joint}`;
+        syncFrameUI();
+      });
+
+      // Canvas Drag to Orbit & Click Joint to Pin
+      let dragging = false;
+      let dragMoved = false;
+      let lastX = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dragMoved = false;
+        lastX = e.clientX;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        if (Math.abs(dx) > 2) dragMoved = true;
+        lastX = e.clientX;
+        yaw += dx * 0.01;
+        renderScene();
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        if (!dragMoved && pinMode) {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          let best = null;
+          let bestDist = Infinity;
+          lastScreenJoints.forEach((j) => {
+            const d = Math.hypot(j.x - mx, j.y - my);
+            if (d < bestDist) {
+              bestDist = d;
+              best = j;
+            }
+          });
+          if (best && bestDist < 55) {
+            selectedJoint = best.name;
+            jointPill.textContent = selectedJoint;
+            noteTag.value = `${activeRole === 'coach' ? 'Coach' : 'Trainee'}_${selectedJoint.replace(/\s+/g, '')}_0${annotations.length + 1}`;
+            statusText.textContent = `SELECTED JOINT: ${selectedJoint}`;
+          }
+        }
+      });
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(now - lastTime, 64);
+        lastTime = now;
+        if (isPlaying && !document.hidden) {
+          frame += (dt / 1000) * 60 * speeds[speedIdx];
+          if (frame > maxFrame) frame = 0;
+          syncFrameUI();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        renderScene();
+      });
+      resizeCanvas();
+      syncFrameUI();
+      requestAnimationFrame(loop);
+    })();
+
+    (function initPanelsDemo() {
+      const root = document.getElementById('v4PanelsDemo');
+      if (!root) return;
+
+      const capCard = document.getElementById('v4PCaptureCard');
+      const annoCard = document.getElementById('v4PAnnoCard');
+      const capCollapse = document.getElementById('v4PCapCollapse');
+      const annoCollapse = document.getElementById('v4PAnnoCollapse');
+
+      const truncLabel = document.getElementById('v4PTruncLabel');
+      const clipInput = document.getElementById('v4PClipInput');
+      const personInput = document.getElementById('v4PPersonInput');
+      const savedSelect = document.getElementById('v4PSavedSelect');
+      const statusBox = document.getElementById('v4PStatusBox');
+
+      const recBtn = document.getElementById('v4PRecBtn');
+      const stopBtn = document.getElementById('v4PStopBtn');
+      const playBtn = document.getElementById('v4PPlayBtn');
+      const tPlayBtn = document.getElementById('v4PTPlayBtn');
+      const newBtn = document.getElementById('v4PNewBtn');
+
+      const pinBtn = document.getElementById('v4PPinBtn');
+      const pinHint = document.getElementById('v4PPinHint');
+      const noteTag = document.getElementById('v4PNoteTag');
+      const jointInput = document.getElementById('v4PJointInput');
+      const noteText = document.getElementById('v4PNoteText');
+      const saveNoteBtn = document.getElementById('v4PSaveNoteBtn');
+      const jointChips = root.querySelectorAll('.v4-p-joint-chip');
+
+      const frameLbl = document.getElementById('v4PFrameLbl');
+      const scrubber = document.getElementById('v4PScrubber');
+      const annoStatus = document.getElementById('v4PAnnoStatus');
+      const imuToggle = document.getElementById('v4PImuToggle');
+      const speedBtn = document.getElementById('v4PSpeedBtn');
+
+      const speeds = [0.25, 0.5, 1.0, 2.0];
+      let speedIdx = 2;
+      let frame = 0;
+      const maxFrame = 180;
+      let isPlaying = false;
+      let isRecording = false;
+      let role = 'coach';
+      let rawImu = false;
+      const annotations = [];
+      let annoIdx = -1;
+
+      function syncTruncLabel() {
+        const prefix = role === 'coach' ? 'COACH' : 'TRAINEE';
+        const val = clipInput.value.trim() || 'Untitled';
+        const full = `${prefix}: ${val}`;
+        truncLabel.textContent = full;
+        truncLabel.title = full;
+        truncLabel.classList.toggle('is-trainee', role === 'trainee');
+      }
+
+      function syncFrame() {
+        const f = Math.round(frame);
+        frameLbl.textContent = `Frame: ${f}`;
+        scrubber.value = String(f);
+      }
+
+      function setPlayState(playing, recording) {
+        isPlaying = playing;
+        isRecording = recording;
+        recBtn.classList.toggle('active', recording);
+        const label = playing ? '\u275a\u275a Pause' : '\u25b6 Play';
+        playBtn.textContent = label;
+        tPlayBtn.textContent = label;
+        if (recording) statusBox.textContent = `Recording ${role} stream...`;
+        else if (playing) statusBox.textContent = `Playing @ ${speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+      }
+
+      capCollapse.addEventListener('click', () => {
+        const collapsed = capCard.classList.toggle('collapsed');
+        capCollapse.textContent = collapsed ? '>' : '<';
+      });
+      annoCollapse.addEventListener('click', () => {
+        const collapsed = annoCard.classList.toggle('collapsed');
+        annoCollapse.textContent = collapsed ? '<' : '>';
+      });
+
+      root.querySelectorAll('[data-p-role]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          role = btn.dataset.pRole;
+          root.querySelectorAll('[data-p-role]').forEach((b) => b.classList.remove('active-coach', 'active-trainee'));
+          btn.classList.add(role === 'coach' ? 'active-coach' : 'active-trainee');
+          syncTruncLabel();
+        });
+      });
+
+      clipInput.addEventListener('input', syncTruncLabel);
+      document.getElementById('v4PClearClip').addEventListener('click', () => {
+        clipInput.value = '';
+        syncTruncLabel();
+        clipInput.focus();
+      });
+      document.getElementById('v4PClearPerson').addEventListener('click', () => {
+        personInput.value = '';
+        personInput.focus();
+      });
+
+      recBtn.addEventListener('click', () => setPlayState(true, true));
+      stopBtn.addEventListener('click', () => {
+        setPlayState(false, false);
+        statusBox.textContent = `Stopped at Frame ${Math.round(frame)}.`;
+      });
+      function togglePlay() {
+        setPlayState(!isPlaying, false);
+        if (!isPlaying) statusBox.textContent = `Paused at Frame ${Math.round(frame)}.`;
+      }
+      playBtn.addEventListener('click', togglePlay);
+      tPlayBtn.addEventListener('click', togglePlay);
+
+      newBtn.addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = 0;
+        syncFrame();
+        statusBox.textContent = 'New session ready.';
+      });
+
+      document.getElementById('v4PSaveClipBtn').addEventListener('click', () => {
+        const base = clipInput.value.trim() || 'Clip_01';
+        const file = base.endsWith('.lsc') ? base : `${base}.lsc`;
+        const opt = document.createElement('option');
+        opt.value = file;
+        opt.textContent = file;
+        savedSelect.appendChild(opt);
+        savedSelect.value = file;
+        statusBox.textContent = `Saved ${file}`;
+      });
+
+      document.getElementById('v4POpenBtn').addEventListener('click', () => {
+        savedSelect.selectedIndex = (savedSelect.selectedIndex + 1) % savedSelect.options.length;
+        statusBox.textContent = `Loaded ${savedSelect.value}`;
+      });
+
+      savedSelect.addEventListener('change', () => {
+        statusBox.textContent = `Loaded ${savedSelect.value}`;
+      });
+
+      // 3D Annotations
+      pinBtn.addEventListener('click', () => {
+        const active = pinBtn.classList.toggle('active');
+        if (active) {
+          setPlayState(false, false);
+          pinHint.textContent = `Frozen at Frame ${Math.round(frame)}. Pick a joint chip or type a body part.`;
+          statusBox.textContent = `Frozen @ Frame ${Math.round(frame)} for 3D Pin.`;
+        } else {
+          pinHint.textContent = 'Freezes the current frame so you can click directly on any body part to pin a coaching note.';
+        }
+      });
+
+      jointChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          jointChips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          jointInput.value = chip.dataset.joint;
+        });
+      });
+
+      saveNoteBtn.addEventListener('click', () => {
+        const joint = jointInput.value.trim() || 'Knee';
+        const note = noteText.value.trim() || 'Align plant foot with target';
+        annotations.push({ frame: Math.round(frame), joint, note });
+        annoIdx = annotations.length - 1;
+        annoStatus.textContent = `${annoIdx + 1} / ${annotations.length}: ${joint}`;
+        noteText.value = '';
+        pinBtn.classList.remove('active');
+        noteTag.value = `756,2,3_Sync_NZ0Y9_Anno_0${annotations.length + 1}_`;
+        statusBox.textContent = `Saved note on ${joint} @ Frame ${Math.round(frame)}.`;
+      });
+
+      // Transport
+      scrubber.addEventListener('input', () => {
+        frame = Number(scrubber.value);
+        syncFrame();
+      });
+      document.getElementById('v4PPrevFrame').addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = Math.max(0, Math.round(frame) - 1);
+        syncFrame();
+      });
+      document.getElementById('v4PNextFrame').addEventListener('click', () => {
+        setPlayState(false, false);
+        frame = Math.min(maxFrame, Math.round(frame) + 1);
+        syncFrame();
+      });
+      document.getElementById('v4PKeyPoseBtn').addEventListener('click', () => {
+        statusBox.textContent = `Key Pose marked at Frame ${Math.round(frame)}.`;
+      });
+
+      document.getElementById('v4PPrevAnno').addEventListener('click', () => {
+        if (!annotations.length) return;
+        annoIdx = (annoIdx - 1 + annotations.length) % annotations.length;
+        frame = annotations[annoIdx].frame;
+        annoStatus.textContent = `${annoIdx + 1} / ${annotations.length}: ${annotations[annoIdx].joint}`;
+        syncFrame();
+      });
+      document.getElementById('v4PNextAnno').addEventListener('click', () => {
+        if (!annotations.length) return;
+        annoIdx = (annoIdx + 1) % annotations.length;
+        frame = annotations[annoIdx].frame;
+        annoStatus.textContent = `${annoIdx + 1} / ${annotations.length}: ${annotations[annoIdx].joint}`;
+        syncFrame();
+      });
+
+      function toggleImu() {
+        rawImu = !rawImu;
+        imuToggle.classList.toggle('on', rawImu);
+        imuToggle.setAttribute('aria-checked', String(rawImu));
+        statusBox.textContent = rawImu ? 'RAW IMU telemetry ON.' : 'RAW IMU telemetry OFF.';
+      }
+      imuToggle.addEventListener('click', toggleImu);
+      imuToggle.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          toggleImu();
+        }
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = `Speed ${speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+      });
+
+      let last = performance.now();
+      function tick(now) {
+        const dt = Math.min(now - last, 64);
+        last = now;
+        if (isPlaying && !document.hidden) {
+          frame += (dt / 1000) * 60 * speeds[speedIdx];
+          if (frame > maxFrame) frame = 0;
+          syncFrame();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
   <script src="dropdown.js"></script>
 </body>
