@@ -3,17 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LeSoCo v4 — Coming Soon</title>
+  <title>LeSoCo v4.0.0 is here!</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23000000%22/><text x=%2250%22 y=%2266%22 font-family=%22-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif%22 font-weight=%22700%22 font-size=%2252%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>L</text></svg>">
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .v4-section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+      padding-top: 4rem;
+    }
+    .v4-section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--apple-text-primary);
+      margin-top: 0.5rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.1;
+    }
+    .v4-section-header p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--apple-text-secondary);
+    }
+    .v4-dual-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--apple-card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--apple-border-subtle);
+      padding: 12px;
+    }
+    .v4-dual-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .v4-fps-media {
+      background: var(--apple-card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--apple-border-subtle);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .v4-fps-media img {
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .v4-fps-caption {
+      font-size: 0.85rem;
+      color: var(--apple-text-secondary);
+      text-align: center;
+    }
+    .v4-pdf-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .v4-pdf-banner {
+      background: #0b192c;
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-bottom: 3px solid #0071e3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    .v4-pdf-banner-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .v4-pdf-banner h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      color: #ffffff;
+    }
+    .v4-pdf-banner-meta {
+      text-align: right;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+    .v4-pdf-body {
+      padding: 1rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .v4-pdf-top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 0.75rem;
+    }
+    .v4-pdf-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    .v4-pdf-box-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+    }
+    .v4-pdf-score {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #16a34a;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .v4-pdf-score span {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .v4-pdf-bar {
+      height: 6px;
+      background: #16a34a;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    .v4-pdf-cue {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+    }
+    .v4-pdf-cue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 0.2rem;
+    }
+    .v4-pdf-badge {
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-right: 0.35rem;
+    }
+    .v4-pdf-actions {
+      margin-top: 1.25rem;
+    }
+    .v4-panels-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--apple-card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--apple-border-subtle);
+      padding: 12px;
+    }
+    .v4-panels-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .v4-panels-pair img,
+    .v4-transport-bar-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .v4-metrics-media {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--apple-card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--apple-border-subtle);
+      padding: 14px;
+    }
+    .v4-metrics-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .v4-metrics-media {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .v4-dual-media,
+      .v4-panels-pair,
+      .v4-pdf-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Apple Sticky Sub-Navigation with Mega Dropdown -->
+  <!-- Apple Sticky Sub-Navigation with Mega Dropdown -->
   <header class="apple-nav">
     <div class="apple-nav-inner">
       <a href="index.html" class="apple-nav-brand">
         <span class="title">LeSoCo</span>
-        <span class="subtitle">Version 4</span>
+        <span class="subtitle">Version 4.0.0</span>
       </a>
       <nav class="apple-nav-menu">
         <a href="index.html" class="active">Overview</a>
@@ -76,32 +296,242 @@
   <div class="apple-dropdown-backdrop" id="appleDropdownBackdrop"></div>
 
   <main>
-    <!-- Apple Hero Section (Matches First Picture) -->
+    <!-- Apple Hero Section -->
     <section class="apple-index-hero">
       <div class="apple-index-hero-inner">
-        <div class="apple-index-eyebrow">VERSION 4</div>
+        <div class="apple-index-eyebrow">VERSION 4.0.0</div>
         <div class="apple-index-headline-wrap">
           <div class="apple-index-watermark" aria-hidden="true">LESOCO v4</div>
-          <h1 class="apple-hero-headline">LeSoCo v4<br class="hero-br" />Coming Soon.</h1>
+          <h1 class="apple-hero-headline">LeSoCo v4.0.0.<br class="hero-br" />Precision in Motion.</h1>
         </div>
         <p class="apple-hero-description">
-          Introducing <strong>LeSoCo v4</strong>&mdash;our latest kinematics update.
+          Introducing <strong>LeSoCo Version 4.0.0</strong>&mdash;our redesigned kinematics studio with PDF coaching reports, 60/120 FPS capture, quick coaching saves, and automated motion detection.
         </p>
         <p style="color: var(--apple-text-secondary); font-size: 0.95rem; max-width: 620px; margin: -0.75rem auto 2rem; line-height: 1.5;">
-          Formerly previewed as v1.4, we&rsquo;ve updated our version numbering to <strong>Version 4</strong> to make each release a lot easier to understand.
+          Formerly previewed as v1.4, we&rsquo;ve adopted a clearer <strong>4.x.y</strong> version numbering system so major features, incremental updates, and bug fixes are easier to follow.
         </p>
         <div class="apple-hero-cta-group">
           <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer" class="apple-btn-cta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download on GitHub
           </a>
-          <a href="upcoming.html" class="apple-btn-cta-secondary">
-            Preview v4 Features &rarr;
+          <a href="#v4-features" class="apple-btn-cta-secondary">
+            Explore v4.0.0 Features &darr;
           </a>
         </div>
       </div>
     </section>
+
+    <!-- Version 4.0.0 Features Showcase -->
+    <section id="v4-features" class="apple-container">
+      <div class="v4-section-header">
+        <span class="apple-eyebrow-white">WHAT&rsquo;S NEW IN VERSION 4.0.0</span>
+        <h2>Designed for everyone. Built for speed.</h2>
+        <p>
+          We&rsquo;ve redesigned the LeSoCo interface from the ground up so anyone&mdash;even without a technical background&mdash;can step in, record, and analyze motion effortlessly. From capturing a session to naming your files, the core workflow is now streamlined, with the redesigned Motion Editor and Split Screen arriving next in <strong>LeSoCo v4.1.0&ndash;v4.2.0</strong>.
+        </p>
+      </div>
+
+      <!-- Full-Width Studio UI Showcase -->
+      <div class="apple-screen-frame" style="margin: 0 auto 4.5rem;">
+        <div class="apple-screen-inner">
+          <img src="images/v4-0-0-studio-ui.jpg" alt="LeSoCo Version 4.0.0 Redesigned Studio Workspace" />
+        </div>
+      </div>
+
+      <!-- Feature Row 0: Intuitive UI Panels & Transport Bar -->
+      <div class="apple-content-row">
+        <div class="apple-content-text">
+          <h3>Intuitive Controls. Zero Learning Curve.</h3>
+          <p>
+            Every panel has been simplified with clear visual hierarchy, guided steps, and plain-language labels so coaches and athletes can focus on technique instead of menus.
+          </p>
+          <ul>
+            <li><strong>Capture &amp; Clips:</strong> Switch between <strong>Trainee</strong> and <strong>Coach</strong> feeds, hit <strong>Record</strong>, and manage saved clips with clean, truncated title pills and hover tooltips.</li>
+            <li><strong>Guided 3D Annotations:</strong> A simple two-step flow&mdash;<em>Freeze &amp; Pin</em> (<code>O</code>) and <em>Save Note</em> (<code>V</code>)&mdash;lets you pin coaching cues directly onto any body part.</li>
+            <li><strong>Precision Transport Bar:</strong> Step frame-by-frame (<code>&lt; 1f</code> / <code>1f &gt;</code>), toggle <code>RAW IMU</code> telemetry, jump between annotations, and tune playback with the new <strong>Speed</strong> selector.</li>
+          </ul>
+        </div>
+        <div class="v4-panels-stack">
+          <div class="v4-panels-pair">
+            <img src="images/v4-0-0-capture-clips.png" alt="LeSoCo v4.0.0 Capture and Clips Panel" />
+            <img src="images/v4-0-0-3d-annotations.png" alt="LeSoCo v4.0.0 3D Annotations Panel" />
+          </div>
+          <img src="images/v4-0-0-transport-bar.png" alt="LeSoCo v4.0.0 Transport Bar with RAW IMU and Speed Selector" class="v4-transport-bar-img" />
+        </div>
+      </div>
+
+      <!-- Feature Row 1: Motion Metrics & PDF Coaching Reports -->
+      <div class="apple-content-row reversed">
+        <div class="apple-content-text">
+          <h3>Live Motion Metrics &amp; PDF Reports.</h3>
+          <p>
+            Compare Coach and Trainee posture side by side in the new <strong>Motion Metrics</strong> panel, then export a polished <strong>Biomechanical Benchmark Review</strong> PDF with a single click.
+          </p>
+          <ul>
+            <li><strong>Real-Time Angle Deltas:</strong> Track Shoulder Angle and Arm Elevation against the coach benchmark with instant Posture Feedback.</li>
+            <li><strong>One-Click PDF Export:</strong> Click <strong>Export Coaching PDF</strong> to generate a shareable report with Session Details, a <code>100 / 100</code> Technique Score, and Coaching Cues.</li>
+            <li><strong>Metric Comparison Table:</strong> Compares Trainee values directly against Coach Reference benchmarks with exact angular deltas.</li>
+          </ul>
+          <div class="v4-pdf-actions">
+            <a href="images/v4-0-0-coaching-report.pdf" target="_blank" rel="noopener noreferrer" class="apple-btn-cta-secondary">
+              View Sample PDF Report &#8599;
+            </a>
+          </div>
+        </div>
+        <div class="v4-metrics-media">
+          <img src="images/v4-0-0-motion-metrics.png" alt="LeSoCo v4.0.0 Motion Metrics Panel with Export Coaching PDF" />
+          <div class="v4-pdf-card" aria-label="Sample LeSoCo Coaching and Improvement Report PDF Preview">
+            <div class="v4-pdf-banner">
+              <div>
+                <span class="v4-pdf-banner-eyebrow">LeSoCo Motion Capture</span>
+                <h4>Coaching &amp; Improvement Report</h4>
+              </div>
+              <div class="v4-pdf-banner-meta">
+                <strong style="color: #60a5fa; display: block;">BIOMECHANICAL BENCHMARK REVIEW</strong>
+                Generated: 2026-12-10 14:50:23
+              </div>
+            </div>
+            <div class="v4-pdf-body">
+              <div class="v4-pdf-top-grid">
+                <div class="v4-pdf-box">
+                  <div class="v4-pdf-box-title">Session Details</div>
+                  <div><strong>Session:</strong> Motion Capture Session</div>
+                  <div><strong>Duration:</strong> 10.00s (600f @ 60fps)</div>
+                  <div><strong>Athlete / Coach:</strong> Athlete / Coach &bull; Leg: L</div>
+                </div>
+                <div class="v4-pdf-box">
+                  <div class="v4-pdf-box-title">Technique Score</div>
+                  <div class="v4-pdf-score">100 <span>/ 100</span></div>
+                  <div class="v4-pdf-bar"></div>
+                  <div style="font-size: 0.72rem; color: #475569;">0 Priority | 0 Watch | 2 Good</div>
+                </div>
+              </div>
+              <div class="v4-pdf-cue">
+                <div class="v4-pdf-cue-head">
+                  <span><span class="v4-pdf-badge">On Target</span>Upper-Body Posture: Shoulder Orientation</span>
+                  <span>0.8 deg vs 0.8 deg</span>
+                </div>
+                <div style="color: #334155;">Shoulder orientation aligns cleanly with the coach reference.</div>
+              </div>
+              <div class="v4-pdf-cue">
+                <div class="v4-pdf-cue-head">
+                  <span><span class="v4-pdf-badge">On Target</span>Upper-Body Posture: Arm Elevation</span>
+                  <span>22.4 deg vs 22.4 deg</span>
+                </div>
+                <div style="color: #334155;">Shielding/balance arm elevation matches the coach reference.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Row 2: 60 & 120 FPS High-Speed Capture -->
+      <div class="apple-content-row">
+        <div class="apple-content-text">
+          <h3>60 &amp; 120 FPS High-Speed Recording.</h3>
+          <p>
+            Capture twice the temporal detail with a dedicated frame-rate toggle built directly into the capture workflow.
+          </p>
+          <ul>
+            <li><strong>Instant Frame-Rate Switching:</strong> Choose between standard <code>60 FPS</code> and high-speed <code>120 FPS</code> recording sessions.</li>
+            <li><strong>Smoother Slow Motion:</strong> Delivers cleaner, fluid playback during JVC speed tuning and slow-motion review inside the Motion Editor.</li>
+            <li><strong>High-Velocity Precision:</strong> Captures rapid kicking, plant-foot placement, and upper-body rotation without temporal smearing.</li>
+          </ul>
+        </div>
+        <div class="v4-fps-media">
+          <img src="images/v4-0-0-fps-toggle.jpg" alt="LeSoCo v4.0.0 60 FPS and 120 FPS Recording Toggle" />
+          <span class="v4-fps-caption">Switch seamlessly between 60 FPS and 120 FPS capture modes.</span>
+        </div>
+      </div>
+
+      <!-- Feature Row 3: Quick Coaching Save (Simple Kick & Penalty) -->
+      <div class="apple-content-row reversed">
+        <div class="apple-content-text">
+          <h3>From Recording to Naming, Streamlined.</h3>
+          <p>
+            Save sessions in seconds with the redesigned <strong>Save Motion Clip</strong> dialog&mdash;eliminating manual file naming so you can move straight from recording to review. Next up in <strong>LeSoCo v4.1.0&ndash;v4.2.0</strong>: a redesigned Motion Editor, video workflows, and Split Screen.
+          </p>
+          <ul>
+            <li><strong>Simple Kick Mode:</strong> Auto-generates clean <code>.lsc</code> filenames (e.g. <code>2026-12-09_Ishak_Pass_01.lsc</code>) from Person, Motion, and Take # selectors with one-click <code>Auto</code> formatting.</li>
+            <li><strong>Penalty Mode:</strong> Dedicated penalty kick logging with <strong>Intended Target</strong>, <strong>Outcome</strong>, and <strong>What Caused It</strong> coaching diagnostics.</li>
+            <li><strong>Research Metadata:</strong> Expandable <strong>Advanced / Research Metadata (Optional)</strong> section for deeper biomechanical tagging.</li>
+          </ul>
+          <div class="v4-pdf-actions">
+            <a href="roadmap.html" class="apple-btn-cta-secondary">
+              See v4.1.0–v4.2.0 Roadmap &rarr;
+            </a>
+          </div>
+        </div>
+        <div class="v4-dual-media">
+          <img src="images/v4-0-0-save-simple-kick.jpg" alt="Save Motion Clip Simple Kick Dialog" />
+          <img src="images/v4-0-0-save-penalty.jpg" alt="Save Motion Clip Penalty Dialog" />
+        </div>
+      </div>
+
+      <!-- Core v4.0.0 Architecture & Enhancements Grid -->
+      <div style="margin-top: 3rem; margin-bottom: 4.5rem;">
+        <span class="apple-eyebrow-white">UNDER THE HOOD</span>
+        <h2 class="apple-specs-title" style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 1.75rem;">More in Version 4.0.0.</h2>
+
+        <div class="apple-milestones-grid">
+          <div class="apple-milestone-card featured">
+            <span class="apple-milestone-phase">UI Overhaul &bull; Release 2</span>
+            <h3 class="apple-milestone-title">Streamlined Studio Interface</h3>
+            <span class="apple-milestone-target">Capture, Metrics &amp; 3D Annotations</span>
+            <ul class="apple-milestone-list">
+              <li><strong>Cleaner Panels:</strong> Redesigned Capture &amp; Clips sidebar, collapsible drawer arrows, and truncated clip title pills with full-name hover tooltips.</li>
+              <li><strong>Refined Transport Bar:</strong> Renamed <code>Dial</code> to <code>Speed</code> with a proper Jog-Shuttle dropdown, centered playback status, and <code>RAW IMU</code> toggle.</li>
+              <li><strong>Focus Mode Relocated:</strong> Moved directly to the top bar beside the <code>?</code> tutorial button alongside <code>Split View</code> and <code>Editor</code>.</li>
+            </ul>
+          </div>
+
+          <div class="apple-milestone-card">
+            <span class="apple-milestone-phase">Smart Segmentation &bull; Release 6</span>
+            <h3 class="apple-milestone-title">Automated Motion Detection</h3>
+            <span class="apple-milestone-target">All Four Motion Stages</span>
+            <ul class="apple-milestone-list">
+              <li><strong>Expanded Stage Detection:</strong> Improved detection across all four biomechanical motion stages.</li>
+              <li><strong>Trimming Accuracy Fix:</strong> Resolves a bug where trimming to a section without the first three motion stages still falsely detected motion.</li>
+            </ul>
+          </div>
+
+          <div class="apple-milestone-card">
+            <span class="apple-milestone-phase">Grounding &bull; Release 4</span>
+            <h3 class="apple-milestone-title">RAW IMU &amp; Ground Alignment</h3>
+            <span class="apple-milestone-target">Real-Time Rig Positioning</span>
+            <ul class="apple-milestone-list">
+              <li><strong>No Ground Clipping:</strong> Dynamically positions character rigs in real time so models do not clip beneath the floor plane.</li>
+              <li><strong>Standalone Build:</strong> Distributed as compiled <code>LeSoCo_v4.0.0.exe</code> under the new <code>4.x.y</code> versioning standard.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="apple-footer">
+    <div class="apple-container">
+      <div class="apple-footer-bottom">
+        <div>Copyright &copy; <span id="year"></span> LeSoCo Inc. All rights reserved. &bull; Version 4.0.0</div>
+        <div class="apple-footer-links">
+          <a href="index.html">Overview</a>
+          <a href="studio.html">Studio</a>
+          <a href="recording.html">Recording</a>
+          <a href="analytics.html">Analytics</a>
+          <a href="annotations.html">Annotations</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="upcoming.html">Upcoming</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="releases.html">Releases</a>
+          <a href="https://github.com/sniffuntidypond/LeSoCo.git" target="_blank" rel="noopener noreferrer">Download</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
