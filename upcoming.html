@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upcoming Feature — Coach &amp; Trainee Dual Motion Analysis</title>
+  <title>Upcoming — LeSoCo v5.0.0</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23000000%22/><text x=%2250%22 y=%2266%22 font-family=%22-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif%22 font-weight=%22700%22 font-size=%2252%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>L</text></svg>">
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -53,8 +53,7 @@
         <div class="apple-dropdown-col">
           <span class="apple-dropdown-eyebrow">Upcoming &amp; Roadmap</span>
           <ul class="apple-dropdown-list-secondary">
-            <li><a href="upcoming.html" class="active">Upcoming v4 Preview</a></li>
-            <li><a href="upcoming.html#more-v4">PDF Export, 60/120 FPS &amp; Motion AI</a></li>
+            <li><a href="upcoming.html" class="active">Upcoming v5.0.0</a></li>
             <li><a href="roadmap.html">v4.0–4.4 Roadmap</a></li>
             <li><a href="https://monogr.ph/s/4Dr8yxLzxa" target="_blank" rel="noopener noreferrer">Live Monograph Roadmap ↗</a></li>
           </ul>
@@ -75,141 +74,9 @@
   </header>
   <div class="apple-dropdown-backdrop" id="appleDropdownBackdrop"></div>
 
-  <main>
-    <section class="apple-feature-hero">
-      <div class="apple-hero-watermark">SPLIT-SCREEN</div>
-      <div class="apple-container">
-        <span class="apple-eyebrow-white">SNEAK PEEK &bull; NEXT-GENERATION REVIEW</span>
-        <h1 class="apple-feature-headline">Side by side. Beyond compare.</h1>
-        <p class="apple-feature-desc">
-          A sneak peek at our upcoming flagship feature: a 50/50 split-screen environment that matches live trainee motion against coach benchmarks with synchronized 3D camera orbiting and temporal offset calibration.
-        </p>
-      </div>
-    </section>
-
+  <main class="apple-upcoming-main">
     <section class="apple-container">
-      <div class="apple-screen-frame" style="margin: 1rem auto 4.5rem;">
-        <div class="apple-screen-inner">
-          <img src="images/Unity_Lb7mdq1ZQq_upscayl_4x_upscayl-standard-4x.png" alt="Coach and Trainee Dual Motion Split Screen in Action" />
-        </div>
-      </div>
-
-    <section class="apple-container">
-      <!-- Row 1: Dual Viewports & Panels -->
-      <div class="apple-content-row">
-        <div class="apple-content-text">
-          <h3>Dual 50/50 Viewport Architecture.</h3>
-          <p>
-            Eliminate guesswork when analyzing posture discrepancies with independent, color-coded role feeds:
-          </p>
-          <ul>
-            <li><strong>Trainee View (Cyan):</strong> Dedicated real-time viewport with direct file loader (<code>+ LOAD TRAINEE MOTION</code>).</li>
-            <li><strong>Coach View (Amber):</strong> Master benchmark channel with baseline file loader (<code>+ LOAD COACH MOTION</code>).</li>
-            <li><strong>Zero Compromise:</strong> Both viewports execute in parallel at full 60 FPS resolution without dropped frames.</li>
-          </ul>
-        </div>
-        <div class="apple-content-media" style="display:flex; flex-direction:column; gap:8px;">
-          <img src="images/trainee-view-panel.png" alt="Trainee View Panel" />
-          <img src="images/coach-view-panel.png" alt="Coach View Panel" />
-        </div>
-      </div>
-
-      <!-- Row 3: Synced Orbit & Temporal Offset Transport -->
-      <div class="apple-content-row">
-        <div class="apple-content-text">
-          <h3>Synced Orbit &amp; Offset Alignment.</h3>
-          <p>
-            Inspect critical athletic moments with mathematical precision:
-          </p>
-          <ul>
-            <li><strong>Sync Cameras Mode:</strong> Orbit, pan, or zoom around either athlete—the other viewport mirrors your camera angle seamlessly.</li>
-            <li><strong>Temporal Offset Tuning:</strong> Adjust start-time discrepancies frame-by-frame (e.g. <code>SYNC OFFSET: +0f</code>) so impact or apex frames coincide.</li>
-            <li><strong>Synchronized Transport:</strong> Control playback, reverse, and variable speeds (0.25x, 0.5x, 1.0x, 2.0x) across both viewports in lockstep.</li>
-          </ul>
-        </div>
-        <div class="apple-content-media" style="padding: 16px;">
-          <img src="images/dual-transport-bar.png" alt="Synchronized Transport and Offset Bar" />
-        </div>
-      </div>
-
-      <!-- Additional Version 4 Highlights -->
-      <div id="more-v4" style="margin-top: 4rem;">
-        <span class="apple-eyebrow-white">ALSO IN VERSION 4</span>
-        <h2 class="apple-specs-title" style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.75rem;">More capabilities arriving in v4.</h2>
-        <p style="color: var(--apple-text-secondary); font-size: 1.05rem; max-width: 720px; line-height: 1.55;">
-          Alongside the Dual Split-Screen environment, Version 4 (formerly previewed as 1.4&mdash;we updated our version numbering to make releases a lot easier to understand) introduces new export tools, higher capture frame rates, smarter automated stage detection, and real-time ground alignment.
-        </p>
-
-        <div class="apple-milestones-grid" style="margin-top: 2.25rem;">
-          <div class="apple-milestone-card featured">
-            <span class="apple-milestone-phase">Coaching Reports</span>
-            <h3 class="apple-milestone-title">PDF Session Export</h3>
-            <span class="apple-milestone-target">Motion Capture Feedback</span>
-            <ul class="apple-milestone-list">
-              <li><strong>Introduce a PDF feature:</strong> Generate a formatted PDF summary for any motion capture session.</li>
-              <li><strong>Coach Review Ready:</strong> Gives coaches a clear, shareable breakdown to pinpoint areas for athlete improvement.</li>
-            </ul>
-          </div>
-
-          <div class="apple-milestone-card">
-            <span class="apple-milestone-phase">High-Speed Capture</span>
-            <h3 class="apple-milestone-title">60 &amp; 120 FPS Recording</h3>
-            <span class="apple-milestone-target">Playback &amp; Slow Motion</span>
-            <ul class="apple-milestone-list">
-              <li><strong>Higher Frame Rate Sessions:</strong> Adds support for 60 or 120 frame-per-second recording sessions.</li>
-              <li><strong>Smoother Slow Motion:</strong> Delivers cleaner, fluid playback during JVC speed tuning and slow-motion review in the motion editor.</li>
-            </ul>
-          </div>
-
-          <div class="apple-milestone-card">
-            <span class="apple-milestone-phase">Smart Segmentation</span>
-            <h3 class="apple-milestone-title">Automated Motion Detection (Release 6)</h3>
-            <span class="apple-milestone-target">All Four Motion Stages</span>
-            <ul class="apple-milestone-list">
-              <li><strong>Expanded Stage Detection:</strong> Additional implementation to more accurately detect all four motion stages.</li>
-              <li><strong>Trimming Accuracy Fix:</strong> Resolves a bug where trimming to a section containing none of the first three motion stages still falsely detected motion.</li>
-            </ul>
-          </div>
-
-          <div class="apple-milestone-card">
-            <span class="apple-milestone-phase">Grounding &amp; Calibration</span>
-            <h3 class="apple-milestone-title">RAW IMU vs. Polish IMU (Release 4)</h3>
-            <span class="apple-milestone-target">Real-Time Rig Positioning</span>
-            <ul class="apple-milestone-list">
-              <li><strong>No Ground Clipping:</strong> Better positions character models so rigs do not clip beneath the ground plane.</li>
-              <li><strong>Real-Time Adjustment:</strong> Dynamically updates the character model in real time to keep its position above the floor.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Specs Table -->
-      <div class="apple-specs-table">
-        <h2 class="apple-specs-title">Feature Roadmap Specifications</h2>
-        <div class="apple-specs-grid">
-          <div class="apple-spec-col">
-            <span class="apple-spec-key">Display Configuration</span>
-            <span class="apple-spec-val">Dual 50 / 50 Split View</span>
-          </div>
-          <div class="apple-spec-col">
-            <span class="apple-spec-key">Camera Coupling</span>
-            <span class="apple-spec-val">Synchronized Dual 3D Orbit</span>
-          </div>
-          <div class="apple-spec-col">
-            <span class="apple-spec-key">Timing Calibration</span>
-            <span class="apple-spec-val mono">Dynamic Frame Offset Engine</span>
-          </div>
-          <div class="apple-spec-col">
-            <span class="apple-spec-key">Transport Sync</span>
-            <span class="apple-spec-val mono">Frame-Lock Multi-Speed</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="apple-pagination">
-        <a href="timeline.html" class="apple-nav-btn">&larr; Kinematic Timeline &amp; IMU</a>
-        <a href="roadmap.html" class="apple-nav-btn">Roadmap &rarr;</a>
-      </div>
+      <h1 class="apple-upcoming-headline">Something big is in motion. <span class="apple-upcoming-muted">v5.0.0 arrives in February.</span></h1>
     </section>
   </main>
 
