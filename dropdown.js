@@ -374,64 +374,6 @@
       cursorGlow.style.setProperty('--mx', e.clientX + 'px');
       cursorGlow.style.setProperty('--my', e.clientY + 'px');
     });
-
-    // Burn It Down Mode
-    const inferno = document.createElement('div');
-    inferno.className = 'inferno-overlay';
-    inferno.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(inferno);
-
-    let burning = false;
-    const burnBtn = document.createElement('button');
-    burnBtn.type = 'button';
-    burnBtn.className = 'seasonal-toggle-btn is-off';
-    burnBtn.setAttribute('aria-pressed', 'false');
-    burnBtn.setAttribute('aria-label', 'Burn the website down');
-    burnBtn.innerHTML = '<span>&#128293; Burn</span>';
-    controls.appendChild(burnBtn);
-
-    function spawnAshBurst() {
-      const ashColors = ['#f97316', '#ef4444', '#fbbf24', '#52525b', '#27272a'];
-      for (let i = 0; i < 48; i++) {
-        const a = document.createElement('span');
-        a.className = 'seasonal-ash';
-        a.style.left = Math.random() * window.innerWidth + 'px';
-        a.style.top = (0.2 + Math.random() * 0.75) * window.innerHeight + 'px';
-        const c = ashColors[i % ashColors.length];
-        a.style.background = c;
-        if (i % 2 === 0) a.style.boxShadow = '0 0 8px ' + c;
-        a.style.setProperty('--ax', (Math.random() * 140 - 40) + 'px');
-        a.style.setProperty('--ay', (-80 - Math.random() * 160) + 'px');
-        document.body.appendChild(a);
-        setTimeout(function () {
-          a.remove();
-        }, 2450);
-      }
-    }
-
-    burnBtn.addEventListener('click', function () {
-      burning = !burning;
-      document.body.classList.toggle('is-burning', burning);
-      burnBtn.setAttribute('aria-pressed', String(burning));
-      burnBtn.classList.toggle('is-off', !burning);
-      burnBtn.innerHTML = burning ? '<span>&#129519; Extinguish</span>' : '<span>&#128293; Burn</span>';
-
-      const targets = document.querySelectorAll('header.apple-nav, main > section, footer.apple-footer');
-      targets.forEach(function (el, idx) {
-        el.classList.add('burn-target');
-        if (burning) {
-          setTimeout(function () {
-            if (burning) el.classList.add('is-burned');
-          }, idx * 220);
-        } else {
-          el.classList.remove('is-burned');
-        }
-      });
-
-      if (burning) {
-        spawnAshBurst();
-      }
-    });
   }
 
   if (document.readyState === 'loading') {
